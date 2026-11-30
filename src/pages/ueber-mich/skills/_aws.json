@@ -1,6 +1,6 @@
 {
   "name": "AWS",
-  "image": "/brands/aws-light.svg",
+  "image": "/images/aws-color.svg",
   "productive": false,
   "isActive": true,
   "fixedExperience": 0,
@@ -8,7 +8,6 @@
   "knowledgebase": "advanced",
   "isTopSkill": true,
   "isTechStack": true,
-  "invertImage": true,
   "layer": [
     "infrastructure"
   ]

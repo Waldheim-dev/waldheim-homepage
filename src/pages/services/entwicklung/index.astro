@@ -11,10 +11,11 @@ import Blog from '../../../components/Blog.astro';
 import AnswerFirstBox from '../../../components/AnswerFirstBox.astro';
 import SolutionDirectorySection from '../../../components/SolutionDirectorySection.astro';
 import { getServiceSolutionsByCategory } from '../../../consts/seoCatalog';
+import { getExperienceLabel } from '../../../consts/experience';
 
 // SEO & Meta (High-CTR: Suchbegriff vorne + Einstiegspreis, < 68 Zeichen)
 const titel = 'Webentwicklung & Software Augsburg – ab 1.400 € | Waldheim.dev';
-const description = 'Websites ab 1.400 € (2–4 Wochen), Kundenportale & Software ab 4.900 € sowie 10x KI-Coaching für Entwicklerteams in Augsburg & München (70 €/h).';
+const description = 'Websites ab 1.400 € (2–4 Wochen), Kundenportale & Software ab 4.900 € sowie KI-Coaching für Entwicklerteams in Augsburg & München (70 €/h).';
 const keywords = 'Webentwicklung Augsburg, Webdesign München, Custom Software Bayern, AI Engineering Coaching, KI im Entwicklungsprozess, AI Code Review, Skills Automationen, SaaS Entwicklung KMU, Astro Angular Go';
 const ogImage = 'https://waldheim.dev/services/entwicklung-og.jpg';
 const categorySolutions = getServiceSolutionsByCategory('entwicklung');
@@ -39,7 +40,7 @@ const serviceSchema = {
     { '@type': 'City', 'name': 'Augsburg' },
     { '@type': 'City', 'name': 'München' }
   ],
-  'description': 'Klassische Webseiten-Entwicklung und Gestaltung, hochwertige Individualsoftware (SaaS, Web-Apps, APIs) sowie Team-Coaching für KI-gestützte Softwareentwicklung mit bis zu 10x (>1.000%) Produktivität.',
+  'description': 'Webseiten-Entwicklung, Individualsoftware und Team-Coaching für KI-gestützte Softwareentwicklung.',
   'offers': {
     '@type': 'Offer',
     'price': '1400',
@@ -65,8 +66,8 @@ const faqSchema = SchemaUtils.getFAQSchema([
     answer: 'Ja, absolut! Neben komplexen Web-Apps und SaaS-Plattformen konzipiere, gestalte (UI/UX) und entwickle ich moderne, pfeilschnelle Unternehmens-Webseiten, Produktseiten und Relaunches mit Bestwerten in SEO, Performance (Lighthouse 95–100) und Barrierefreiheit (WCAG 2.1 AA).'
   },
   {
-    question: 'Wie erreichen Sie über 1.000% (10x) Produktivität und wie läuft das AI-Team-Coaching ab?',
-    answer: 'Durch den konsequenten Einsatz selbst gebauter AI-Engineering-Tools: automatisierte AI Code Reviews, wiederverwendbare Agent-Skills, MCP-Integrationen, Custom Instructions und Spec-Driven Workflows. Im Coaching zeige ich Ihrem Entwicklerteam praxisnah am echten Projektcode, wie es diese Werkzeuge und Workflows adaptiert und seine Delivery-Geschwindigkeit vervielfacht.'
+    question: 'Wie läuft das AI-Team-Coaching ab?',
+    answer: 'Wir arbeiten am Projektcode Ihres Teams mit AI Code Reviews, wiederverwendbaren Agent-Skills, MCP-Integrationen, Custom Instructions und Spec-Driven Workflows. Der Einsatz wird an Ihre Anforderungen und Qualitätsziele angepasst.'
   },
   {
     question: 'Was ist der Unterschied zwischen Custom Software und einer Standard-Lösung?',
@@ -103,11 +104,11 @@ const faqSchema = SchemaUtils.getFAQSchema([
   <div>
     <ServiceHero 
       title="Web, Software & AI-Coaching"
-      subtitle="Von der Website bis zum 10x AI-Team –"
-      description="Ob repräsentative Unternehmens-Website & Gestaltung, maßgeschneiderte SaaS-/Enterprise-Software oder praxisnahes AI-Engineering-Coaching (>1.000% Produktivität durch eigene AI-Reviews & Skill-Automationen): Ich liefere messbare Ergebnisse."
+      subtitle="Von der Website bis zum AI-Team-Coaching –"
+      description="Ob Unternehmens-Website, maßgeschneiderte Software oder praxisnahes AI-Engineering-Coaching: Gemeinsam entwickeln wir Lösungen für Ihre Anforderungen."
       gradient="blue"
       icon="fa-code"
-      badge="10+ Jahre Full-Stack · 10x AI-Engineering (>1.000%)"
+      badge={`${getExperienceLabel()} Jahre Full-Stack · AI-Engineering`}
     />
 
     <AnswerFirstBox
@@ -153,13 +154,13 @@ const faqSchema = SchemaUtils.getFAQSchema([
           </article>
           <article class="gsap-fadein bg-meg-surface-dark/50 border border-meg-border-dark rounded-2xl p-8 hover:border-meg-accent/40 transition-all group">
             <i class="fa-solid fa-chalkboard-user text-meg-accent text-3xl mb-6 group-hover:scale-110 transition-transform" aria-hidden="true"></i>
-            <h3 class="text-xl font-bold mb-4">AI-Coaching für Dev-Teams (10x)</h3>
+            <h3 class="text-xl font-bold mb-4">AI-Coaching für Dev-Teams</h3>
             <p class="text-meg-text-secondary text-sm">Praxisnahes Coaching, wie Sie mit KI im Entwicklungsprozess das Maximum aus Ihrem Team herausholen: Prompt- &amp; Context-Engineering, Agent-Workflows, Custom Instructions und Pair-Programming.</p>
           </article>
           <article class="gsap-fadein bg-meg-surface-dark/50 border border-meg-border-dark rounded-2xl p-8 hover:border-meg-accent/40 transition-all group">
             <i class="fa-solid fa-wand-magic-sparkles text-meg-accent text-3xl mb-6 group-hover:scale-110 transition-transform" aria-hidden="true"></i>
             <h3 class="text-xl font-bold mb-4">AI Review &amp; Skill-Automationen</h3>
-            <p class="text-meg-text-secondary text-sm">Aufbau maßgeschneiderter Entwickler-Tools: automatisierte AI Code Reviews, wiederverwendbare Agent-Skills, MCP-Server und Workflow-Automationen für über 1.000% Produktivität.</p>
+            <p class="text-meg-text-secondary text-sm">Aufbau maßgeschneiderter Entwickler-Tools: automatisierte AI Code Reviews, wiederverwendbare Agent-Skills, MCP-Server und Workflow-Automationen.</p>
           </article>
           <article class="gsap-fadein bg-meg-surface-dark/50 border border-meg-border-dark rounded-2xl p-8 hover:border-meg-accent/40 transition-all group">
             <i class="fa-solid fa-gears text-meg-accent text-3xl mb-6 group-hover:scale-110 transition-transform" aria-hidden="true"></i>
@@ -188,22 +189,22 @@ const faqSchema = SchemaUtils.getFAQSchema([
     <!-- KI-Vorteil & Tech-Stack -->
     <section class="py-24 px-6 border-y border-meg-border-dark bg-meg-surface-dark/10">
       <div class="mx-auto max-w-7xl">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div class="bg-meg-surface-dark/30 rounded-3xl p-8 border border-meg-border-dark shadow-2xl">
             <div class="flex items-center gap-4 mb-8">
-              <div class="size-16 bg-meg-accent/10 rounded-2xl flex items-center justify-center border border-meg-accent/20 text-meg-accent">
+              <div class="size-16 shrink-0 bg-meg-accent/10 rounded-2xl flex items-center justify-center border border-meg-accent/20 text-meg-accent">
                 <i class="fa-solid fa-brain text-3xl animate-pulse" aria-hidden="true"></i>
               </div>
-              <div>
-                <h3 class="text-2xl font-bold">&gt;1.000% (10x) Produktivität</h3>
+              <div class="min-w-0">
+                <h3 class="break-words text-2xl font-bold">KI-gestützte Entwicklungsprozesse</h3>
                 <p class="text-meg-accent font-bold">Eigenes AI-Tooling &amp; Team-Coaching</p>
               </div>
             </div>
             <p class="text-meg-text-secondary mb-6 leading-relaxed">
-              Durch selbst entwickelte AI-Engineering-Tools – darunter automatisierte <strong class="text-meg-text-primary-dark font-semibold">AI Code Reviews</strong>, modulare <strong class="text-meg-text-primary-dark font-semibold">Skills-Automationen</strong> und orchestrierte Agenten-Pipelines – erreiche ich in der Umsetzung eine über <strong class="text-meg-text-primary-dark font-semibold">10-fache Produktivität (&gt;1.000%)</strong>. Genau dieses Setup baue ich auf Wunsch auch in Ihrem Team auf und coache Ihre Entwickler im täglichen Einsatz:
+              Mit automatisierten <strong class="text-meg-text-primary-dark font-semibold">AI Code Reviews</strong>, modularen <strong class="text-meg-text-primary-dark font-semibold">Skills-Automationen</strong> und Agenten-Pipelines unterstützen wir Ihre Entwicklungsarbeit. Auf Wunsch richten wir passende Werkzeuge für Ihr Team ein und begleiten den täglichen Einsatz:
             </p>
             <ul class="space-y-4 text-meg-text-primary-dark font-medium">
-              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i> 10x schnellere Umsetzung von Websites, Features &amp; MVPs</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i> Unterstützung bei Websites, Features &amp; MVPs</li>
               <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i> Eigene AI-Review-Bots &amp; wiederverwendbare Agent-Skills</li>
               <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i> Hands-on Team-Coaching für KI im gesamten SDLC</li>
               <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i> Höchste Test-Coverage, Clean Code &amp; Security by Design</li>
@@ -302,7 +303,7 @@ const faqSchema = SchemaUtils.getFAQSchema([
             <p class="text-meg-text-secondary text-xs">Ich bin nicht nur Entwickler, sondern Sparringspartner für Ihre Produktvision und Ihr Backlog-Management.</p>
           </article>
           <article class="gsap-fadein lg:col-span-2 bg-meg-surface-dark border border-meg-border-dark rounded-3xl p-8 hover:border-meg-accent/50 transition-all">
-            <h3 class="font-bold text-meg-text-primary-dark mb-4">10+ Jahre Erfahrung</h3>
+            <h3 class="font-bold text-meg-text-primary-dark mb-4">{getExperienceLabel()} Jahre Erfahrung</h3>
             <p class="text-meg-text-secondary text-xs">Vom Startup-MVP bis zum Enterprise-System – ich habe alle Fallstricke erlebt und weiß, wie man sie vermeidet.</p>
           </article>
         </div>

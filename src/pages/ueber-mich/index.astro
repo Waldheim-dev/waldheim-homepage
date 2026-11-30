@@ -7,10 +7,11 @@ import CTASoft from '../../components/CTASoft.astro';
 import SkillWrapper from '../../components/SkillWrapper.astro';
 import { getCollection } from 'astro:content';
 import Karriere from '../../components/Karriere.astro';
+import { getExperienceLabel } from '../../consts/experience';
 
 // SEO & Meta
 const titel = 'Über Markus Waldheim | Senior IT-Consultant & DevSecOps Experte';
-const description = '10+ Jahre IT-Erfahrung, zertifizierter Professional Scrum Master II (PSM II) & Ausbilder. Erfahren Sie mehr über meine Vision für effiziente Softwareentwicklung.';
+const description = `${getExperienceLabel()} Jahre IT-Erfahrung, zertifizierter Professional Scrum Master II (PSM II) & Ausbilder. Erfahren Sie mehr über meine Vision für effiziente Softwareentwicklung.`;
 const keywords = 'Markus Waldheim, IT-Consultant Augsburg, Scrum Master München, DevSecOps Experte Bayern, IT-Ausbilder, Software-Architekt, Agile Transformation';
 const ogImage = 'https://waldheim.dev/markus/markus-og.jpg';
 
@@ -49,7 +50,7 @@ const breadCrumbSchema = SchemaUtils.getBreadcrumbSchema([{
   <div>
     <!-- Hero: Autorität & Persönlichkeit -->
     <HeroMetric 
-      title="Strategische IT-Beratung mit über 10 Jahren Praxiserfahrung" 
+      title={`Strategische IT-Beratung mit über ${getExperienceLabel()} Jahren Praxiserfahrung`}
       subtitle="Als zertifizierter Professional Scrum Master II und Senior Developer schließe ich die Lücke zwischen Business-Vision und technischer Exzellenz. Ansässig im Raum Augsburg, tätig für Visionäre weltweit."
     >
       <img src="/markus/markus_2024_laptop.webp" alt="Markus Waldheim - IT Consultant & Software Architect" class="h-[50vh] m-auto object-contain drop-shadow-2xl" loading="eager" fetchpriority="high"/>
@@ -86,7 +87,7 @@ const breadCrumbSchema = SchemaUtils.getBreadcrumbSchema([{
               In über einem Jahrzehnt IT-Entwicklung habe ich eines gelernt: Die teuerste Software ist die, die am Bedarf vorbei entwickelt wird oder durch ineffiziente Prozesse ausgebremst wird.
             </p>
             <p class='text-lg leading-relaxed text-meg-text-secondary mb-8'>
-              Ich helfe Unternehmen, ihre digitale DNA zu optimieren. Ob durch <strong class="text-meg-text-primary-dark font-semibold">KI-gestützte Automatisierung</strong> (mit selbst gebauten <strong class="text-meg-text-primary-dark font-semibold">AI Reviews</strong> und <strong class="text-meg-text-primary-dark font-semibold">Skill-Automationen</strong>), die die Entwicklungs-Produktivität um über <strong class="text-meg-text-primary-dark font-semibold">1.000% (10x)</strong> steigert, oder durch <strong class="text-meg-text-primary-dark font-semibold">Team-Coaching &amp; agile Führung</strong>, die Teams auf ein völlig neues Delivery-Level hebt.
+              Ich helfe Unternehmen, ihre Entwicklungsprozesse zu verbessern: mit <strong class="text-meg-text-primary-dark font-semibold">KI-gestützter Automatisierung</strong>, selbst gebauten <strong class="text-meg-text-primary-dark font-semibold">AI Reviews</strong> und <strong class="text-meg-text-primary-dark font-semibold">Skill-Automationen</strong> sowie durch <strong class="text-meg-text-primary-dark font-semibold">Team-Coaching &amp; agile Führung</strong>.
             </p>
             
             <!-- Badges / Zertifikate -->
@@ -101,7 +102,7 @@ const breadCrumbSchema = SchemaUtils.getBreadcrumbSchema([{
               </div>
               <div class="px-4 py-2 bg-meg-surface-dark border border-meg-border-dark rounded-lg flex items-center gap-3">
                 <i class="fa-solid fa-code text-meg-accent"></i>
-                <span class="text-xs font-bold uppercase tracking-widest">10+ Jahre Dev</span>
+                <span class="text-xs font-bold uppercase tracking-widest">{getExperienceLabel()} Jahre Dev</span>
               </div>
             </div>
           </div>

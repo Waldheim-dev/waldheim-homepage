@@ -54,86 +54,80 @@ const breadCrumbSchema = SchemaUtils.getBreadcrumbSchema([{
       </div>
 
       <div class="mx-auto max-w-7xl relative z-10">
-        <header class="text-center mb-16">
+        <header class="text-center mb-12">
           <h1 class="text-4xl md:text-6xl font-black tracking-tighter text-meg-text-primary-dark mb-6">
-            Lassen Sie uns Ihre <span class="text-transparent bg-clip-text bg-gradient-to-r from-meg-accent to-sky-400">Vision</span> realisieren
+            Lassen Sie uns Ihre <span class="text-meg-accent">Vision</span> realisieren
           </h1>
           <p class="text-xl text-meg-text-secondary max-w-2xl mx-auto">
             Wählen Sie den Weg, der am besten zu Ihnen passt: Ein direkter Termin für den schnellen Austausch oder eine detaillierte Nachricht für Ihr Projekt.
           </p>
         </header>
 
-        <div class="grid lg:grid-cols-2 gap-12 items-start">
-          
-          <!-- Option 1: Calendly (Direct Path) -->
-          <div class="bg-meg-surface-dark/40 backdrop-blur-xl border border-meg-border-dark rounded-3xl p-10 flex flex-col h-full hover:border-meg-accent/30 transition-all duration-500">
-            <div class="flex items-center gap-4 mb-8">
-              <div class="size-14 bg-meg-accent/10 rounded-2xl flex items-center justify-center border border-meg-accent/20 text-meg-accent">
-                <i class="fa-solid fa-calendar-check text-2xl"></i>
-              </div>
-              <div>
-                <h2 class="text-2xl font-bold">Direkte Strategie-Session</h2>
-                <p class="text-meg-accent text-sm font-bold">Schnellste Antwort</p>
-              </div>
-            </div>
-            
-            <p class="text-meg-text-secondary mb-10 leading-relaxed">
-              Buchen Sie direkt einen 30-minütigen Slot in meinem Kalender. Ideal für ein erstes Kennenlernen, technische Beratung oder um dringende Engpässe zu besprechen.
-            </p>
-
-            <ul class="space-y-4 mb-12 text-meg-text-primary-dark font-medium">
-              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Kostenloses Erstgespräch</li>
-              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Analyse Ihrer aktuellen Situation</li>
-              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Erste Lösungsansätze sofort</li>
-            </ul>
-
-            <div class="mt-auto">
-              <TrackedButton
-                href="https://calendly.com/markus-waldheim/30min"
-                target="_blank"
-                variant="primary"
-                class="w-full !py-4 text-base"
-                trackEvent="cta_contact_calendly"
-                trackCategory="contact"
-                trackLabel="Calendly Booking"
-              >
-                Termin online buchen
-              </TrackedButton>
-              <p class="text-center text-meg-text-secondary text-xs mt-4">Kein Account nötig. Bestätigung erfolgt sofort per E-Mail.</p>
-            </div>
-          </div>
-
-          <!-- Option 2: Formular (Structured Path) -->
-          <div class="bg-meg-surface-dark/40 backdrop-blur-xl border border-meg-border-dark rounded-3xl overflow-hidden group hover:border-meg-accent/30 transition-all duration-500">
-            <div class="p-8 sm:p-10 pb-0">
-               <div class="flex items-center gap-4 mb-6">
-                <div class="size-14 bg-violet-500/10 rounded-2xl flex items-center justify-center border border-violet-500/20 text-violet-400">
-                  <i class="fa-solid fa-paper-plane text-2xl"></i>
+        <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.7fr)]">
+          <article id="contact-form-card" class="overflow-hidden rounded-3xl border border-meg-accent/25 bg-white shadow-xl shadow-meg-accent/5">
+            <div class="px-6 pt-7 sm:px-10 sm:pt-9">
+              <div class="flex items-center gap-4">
+                <div class="flex size-12 shrink-0 items-center justify-center rounded-xl border border-meg-accent/20 bg-meg-brand text-meg-accent">
+                  <i class="fa-solid fa-paper-plane text-xl" aria-hidden="true"></i>
                 </div>
                 <div>
-                  <h2 class="text-2xl font-bold text-meg-text-primary-dark">Projektanfrage</h2>
-                  <p class="text-violet-400 text-sm font-bold uppercase tracking-widest">Qualifizierte Nachricht</p>
+                  <p class="text-xs font-bold uppercase tracking-widest text-meg-accent">Projektanfrage</p>
+                  <h2 class="text-2xl font-bold text-meg-text-primary-dark">Worum geht es bei Ihrem Vorhaben?</h2>
                 </div>
               </div>
-              <p class="text-meg-text-secondary text-sm leading-relaxed mb-4">
-                Senden Sie mir die wichtigsten Eckdaten. Ich prüfe Ihr Anliegen und melde mich mit einem passenden nächsten Schritt.
+              <p class="mt-4 max-w-2xl text-sm leading-relaxed text-meg-text-secondary">
+                Teilen Sie die wichtigsten Eckdaten. Ich prüfe Ihre Anfrage und melde mich mit einem passenden nächsten Schritt.
               </p>
             </div>
             <Contact isEmbedded={true} />
-            <div class="px-8 sm:px-10 pb-8 space-y-2">
-              <p class="text-[11px] text-meg-text-secondary text-center leading-relaxed">
-                <i class="fa-solid fa-shield-halved text-emerald-400 mr-1" aria-hidden="true"></i>
-                Ihre Anfrage wird verschlüsselt an den <strong>Contact-Intake der Waldheim Suite</strong> übermittelt. Dort werden die Anfrage und Ihre Kontaktdaten zur Bearbeitung erfasst.
+            <div class="space-y-2 px-6 pb-7 sm:px-10 sm:pb-9">
+              <p class="text-xs leading-relaxed text-meg-text-secondary">
+                <i class="fa-solid fa-shield-halved mr-1 text-meg-accent" aria-hidden="true"></i>
+                Ihre Anfrage wird verschlüsselt an den <strong>Contact-Intake der Waldheim Suite</strong> übermittelt und zur Bearbeitung gespeichert.
               </p>
-              <p class="text-[11px] text-meg-text-secondary text-center">
-                Alternativ erreichen Sie mich jederzeit direkt per E-Mail unter <a href="mailto:kontakt@waldheim.dev" class="text-meg-accent font-bold hover:underline">kontakt@waldheim.dev</a>.
+              <p class="text-xs text-meg-text-secondary">
+                Lieber direkt schreiben? <a href="mailto:kontakt@waldheim.dev" class="font-bold text-meg-accent hover:underline">kontakt@waldheim.dev</a>
               </p>
             </div>
-          </div>
+          </article>
 
+          <aside id="strategy-session-card" class="rounded-3xl border border-meg-border-dark bg-meg-surface-dark p-6 shadow-sm sm:p-7">
+            <div class="mb-5 flex items-center gap-3">
+              <div class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-meg-accent/20 bg-meg-brand text-meg-accent">
+                <i class="fa-solid fa-calendar-check text-lg" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-meg-accent">Direkter Austausch</p>
+                <h2 class="text-xl font-bold text-meg-text-primary-dark">Strategie-Session</h2>
+              </div>
+            </div>
+            <p class="mb-6 text-sm leading-relaxed text-meg-text-secondary">
+              Wenn Sie Ihr Anliegen lieber persönlich besprechen: Buchen Sie ein kostenloses, unverbindliches Erstgespräch.
+            </p>
+            <TrackedButton
+              href="https://calendly.com/markus-waldheim/30min"
+              target="_blank"
+              variant="primary"
+              class="w-full !py-3.5 text-sm"
+              trackEvent="cta_contact_calendly"
+              trackCategory="contact"
+              trackLabel="Calendly Booking"
+            >
+              30 Minuten buchen
+            </TrackedButton>
+            <p class="mt-3 text-center text-xs text-meg-text-secondary">Kein Account nötig · unverbindlich</p>
+            <div class="mt-6 border-t border-meg-border-dark pt-5">
+              <p class="text-sm font-bold text-meg-text-primary-dark">Was Sie erwartet</p>
+              <ul class="mt-3 space-y-2 text-sm text-meg-text-secondary">
+                <li class="flex gap-2"><i class="fa-solid fa-check mt-1 text-meg-accent" aria-hidden="true"></i>30 Minuten zum gegenseitigen Kennenlernen</li>
+                <li class="flex gap-2"><i class="fa-solid fa-check mt-1 text-meg-accent" aria-hidden="true"></i>Gemeinsame Einordnung Ihres Vorhabens</li>
+                <li class="flex gap-2"><i class="fa-solid fa-check mt-1 text-meg-accent" aria-hidden="true"></i>Sie entscheiden über den nächsten Schritt</li>
+              </ul>
+            </div>
+          </aside>
         </div>
 
-        <div class="mt-24 grid gap-4 border-t border-meg-border-dark pt-10 text-center sm:grid-cols-3" aria-label="Rahmen des Erstgesprächs">
+        <div class="mt-14 grid gap-4 border-t border-meg-border-dark pt-8 text-center sm:grid-cols-3" aria-label="Rahmen des Erstgesprächs">
           <div>
             <p class="text-meg-text-primary-dark font-bold">Kostenloses Erstgespräch</p>
             <p class="text-meg-text-secondary text-sm">Zum gegenseitigen Kennenlernen</p>
