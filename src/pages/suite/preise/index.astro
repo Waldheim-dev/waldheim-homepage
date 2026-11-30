@@ -5,6 +5,7 @@ import AnswerFirstBox from '../../../components/AnswerFirstBox.astro';
 import SolutionDirectorySection from '../../../components/SolutionDirectorySection.astro';
 import { ALL_SUITE_SOLUTIONS } from '../../../consts/seoCatalog';
 import PricingLegalLinks from '../../../components/PricingLegalLinks.astro';
+import { SUITE_ADDON_PRICING } from '../../../consts/suitePricing';
 
 import { SchemaUtils } from '../../../utils/schema';
 
@@ -112,8 +113,8 @@ const addons = [
     subtitle: 'Miet-, WEG- & Zimmerabrechnung',
     subtitleColor: 'text-orange-400',
     desc: 'Komplette Objektverwaltung, BGH-konforme Hausgeldabrechnungen, Sollstellungen, Mieterportal und Zimmer-/WG-Verwaltung für anteilige Kostenaufteilung.',
-    price: 'Preis laut',
-    priceUnit: 'Bestellübersicht',
+    price: `${SUITE_ADDON_PRICING.properties.perUnitMonthly.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €`,
+    priceUnit: 'je WEG-Einheit/Monat · Richtpreis',
   },
   {
     icon: 'fa-truck',
@@ -125,8 +126,8 @@ const addons = [
     subtitle: 'Digitale Fahrzeugakte & Fahrtenbuch',
     subtitleColor: 'text-teal-400',
     desc: 'Führerscheinkontrolle, Schadenmanagement, HU/AU-Erinnerungen und finanzamtkonformes Fahrtenbuch.',
-    price: 'Preis laut',
-    priceUnit: 'Bestellübersicht',
+    price: `${SUITE_ADDON_PRICING.fleet.perVehicleMonthly} €`,
+    priceUnit: 'je Fahrzeug/Monat · Richtpreis',
   },
   {
     icon: 'fa-headset',
@@ -138,8 +139,8 @@ const addons = [
     subtitle: 'Zentrale Servicebearbeitung',
     subtitleColor: 'text-meg-accent',
     desc: 'Kundenservice-Kanal mit Ticket-Zuweisung, Textbausteinen und Automatisierungsoptionen.',
-    price: 'Preis laut',
-    priceUnit: 'Bestellübersicht',
+    price: `${SUITE_ADDON_PRICING.helpdesk.perAgentMonthly} €`,
+    priceUnit: 'je Support-Agent/Monat · Richtpreis',
   },
 ];
 
@@ -172,7 +173,7 @@ const faqs = [
   },
   {
     q: 'Was kostet das Enterprise-Tier?',
-    a: 'Das Enterprise-Tier kostet 89 EUR pro Seat und Monat. Für nutzungsabhängige Leistungen wie verwaltete Einheiten, Fahrzeuge oder erweiterten HelpDesk können zusätzliche Einheitspreise anfallen.'
+    a: `Das Enterprise-Tier kostet 89 EUR pro Seat und Monat. Als unverbindliche Richtpreise kalkulieren wir Properties mit ${SUITE_ADDON_PRICING.properties.perUnitMonthly.toLocaleString('de-DE', { minimumFractionDigits: 2 })} EUR je WEG-Einheit, Flottenmanagement mit ${SUITE_ADDON_PRICING.fleet.perVehicleMonthly} EUR je Fahrzeug und erweitertes Helpdesk mit ${SUITE_ADDON_PRICING.helpdesk.perAgentMonthly} EUR je Support-Agent pro Monat.`
   },
   {
     q: 'Wo werden meine Daten gespeichert?',
@@ -231,7 +232,7 @@ const faqs = [
   <!-- Pricing Tiers Grid -->
   <AnswerFirstBox
     question="Was kosten die Tarife und Add-ons der Waldheim Suite pro Monat?"
-    directAnswer="Die Waldheim Suite kostet im Starter-Tarif 29 €, im Professional-Tarif 59 € und im Enterprise-Tarif 89 € pro Seat/Monat. Die 14-tägige Testphase erfordert keine Kreditkarte. Für WEG-Einheiten, Fahrzeuge und erweiterten HelpDesk können zusätzliche Einheitspreise anfallen."
+    directAnswer={`Die Waldheim Suite kostet im Starter-Tarif 29 €, im Professional-Tarif 59 € und im Enterprise-Tarif 89 € pro Seat/Monat. Als unverbindliche Richtpreise kalkulieren wir Properties mit ${SUITE_ADDON_PRICING.properties.perUnitMonthly.toLocaleString('de-DE', { minimumFractionDigits: 2 })} € je WEG-Einheit, Flottenmanagement mit ${SUITE_ADDON_PRICING.fleet.perVehicleMonthly} € je Fahrzeug und erweitertes Helpdesk mit ${SUITE_ADDON_PRICING.helpdesk.perAgentMonthly} € je Support-Agent pro Monat.`}
     price="29 € / 59 € / 89 €"
     priceSubtext="Alle Tarife pro Seat · Monatlich kündbar"
     duration="14 Tage"
@@ -248,7 +249,7 @@ const faqs = [
     secondaryCtaHref="#suite-preis-fragen"
   />
 
-  <section class="px-6 pb-24 bg-meg-bg-dark">
+  <section class="px-6 pb-24 pt-12 bg-meg-bg-dark">
     <div class="mx-auto max-w-7xl">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
         {pricingTiers.map((tier) => (
@@ -350,7 +351,7 @@ const faqs = [
           Erweitern Sie Ihre Suite exakt um die Funktionalitaten, die Ihr Geschaft erfordert.
         </p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
         {addons.map((addon) => (
           <div class={`gsap-fadein bg-meg-surface-dark/50 border ${addon.borderColor} rounded-3xl p-8 ${addon.hoverBorder} transition duration-300`}>
             <div class="flex items-center gap-4 mb-6">
@@ -370,6 +371,9 @@ const faqs = [
           </div>
         ))}
       </div>
+      <p class="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-meg-text-secondary" data-testid="addon-price-note">
+        Richtpreise zur Planung; sie sind noch nicht Bestandteil des verbindlichen Bestellprozesses. Verbindlich sind nur die Mengen und Preise, die vor dem Abschluss im Bestellprozess angezeigt werden.
+      </p>
       <PricingLegalLinks />
     </div>
   </section>

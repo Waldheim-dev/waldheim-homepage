@@ -584,7 +584,10 @@ if (nextYear) {
                     loading="lazy"
                     alt="Projekt Asset"
                     data-trigger="image"
-                    class="absolute cursor-pointer inset-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-110"
+                    class="absolute cursor-pointer inset-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-meg-accent"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Projektbild in Vollbild anzeigen"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-meg-bg-dark/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                   {aiGenerated && <AiImageBadge class="absolute bottom-2.5 right-2.5 z-10" />}
@@ -595,21 +598,22 @@ if (nextYear) {
     </div>
   </div>
 
-  <div class="fixed transition-all cursor-pointer hidden inset-0 bg-meg-bg-dark/95 backdrop-blur-xl z-[100] p-4 sm:p-20"
-       data-trigger="modal" aria-hidden="true">
-    <div class="relative h-full w-full rounded-2xl overflow-hidden border border-meg-border-dark shadow-2xl">
+  <div class="fixed hidden inset-0 z-[100] overflow-hidden bg-meg-bg-dark/85 p-4 backdrop-blur-xl sm:p-20"
+       data-trigger="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Projektbild vergrößert">
+    <div class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-40 blur-3xl" data-trigger="modal-backdrop" aria-hidden="true"></div>
+    <div class="relative z-10 h-full w-full rounded-2xl border border-meg-border-dark bg-meg-surface-dark/30 shadow-2xl">
       <img src="" alt="Vollbild Ansicht" loading="lazy" class="h-full w-full object-contain"
            data-trigger="image-placeholder" />
 
-      <button class="absolute right-4 top-4 bg-meg-surface-dark/80 backdrop-blur-md hover:bg-meg-accent text-white cursor-pointer rounded-xl p-3 transition-all border border-meg-border-dark" data-trigger="close" aria-label="Bild schließen">
+      <button type="button" class="absolute right-4 top-4 rounded-xl border border-white/80 bg-white/90 p-3 text-meg-text-primary-dark shadow-lg backdrop-blur-md transition-all hover:bg-meg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meg-accent" data-trigger="close" aria-label="Bild schließen">
         <i class="fa-solid fa-xmark text-xl"></i>
       </button>
 
-      <button class="absolute left-4 bottom-4 bg-meg-surface-dark/80 backdrop-blur-md hover:bg-meg-accent text-white cursor-pointer rounded-xl p-3 transition-all border border-meg-border-dark" data-trigger="previmage" aria-label="Vorheriges Bild">
+      <button type="button" class="absolute left-4 bottom-4 rounded-xl border border-white/80 bg-white/90 p-3 text-meg-text-primary-dark shadow-lg backdrop-blur-md transition-all hover:bg-meg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meg-accent" data-trigger="previmage" aria-label="Vorheriges Bild">
         <i class="fa-solid fa-chevron-left text-xl"></i>
       </button>
 
-      <button class="absolute right-4 bottom-4 bg-meg-surface-dark/80 backdrop-blur-md hover:bg-meg-accent text-white cursor-pointer rounded-xl p-3 transition-all border border-meg-border-dark" data-trigger="nextimage" aria-label="Nächstes Bild">
+      <button type="button" class="absolute right-4 bottom-4 rounded-xl border border-white/80 bg-white/90 p-3 text-meg-text-primary-dark shadow-lg backdrop-blur-md transition-all hover:bg-meg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meg-accent" data-trigger="nextimage" aria-label="Nächstes Bild">
         <i class="fa-solid fa-chevron-right text-xl"></i>
       </button>
     </div>
@@ -667,65 +671,73 @@ if (nextYear) {
   </section>
 
   <script is:inline>
-    const images = document.querySelectorAll('[data-trigger="image"]');
+    const images = Array.from(document.querySelectorAll('[data-trigger="image"]'));
     const close = document.querySelector('[data-trigger="close"]');
     const modal = document.querySelector('[data-trigger="modal"]');
     const next = document.querySelector('[data-trigger="nextimage"]');
     const prev = document.querySelector('[data-trigger="previmage"]');
     const placeholder = document.querySelector('[data-trigger="image-placeholder"]');
+    const backdrop = document.querySelector('[data-trigger="modal-backdrop"]');
+    let returnFocus = null;
 
-    const load = (image) => {
+    const load = (image, focusClose = false) => {
+      if (!modal || !placeholder) return;
       modal.classList.remove('hidden');
-      modal.querySelector('img').src = image.src;
+      modal.setAttribute('aria-hidden', 'false');
+      const source = image.currentSrc || image.src;
+      placeholder.src = source;
+      if (backdrop) backdrop.style.backgroundImage = `url("${source}")`;
+      if (focusClose) close?.focus();
     };
 
-    const closeEvent = (event) => {
-      if (event.target === close || event.target === modal || event.target === placeholder) {
-        modal.classList.add('hidden');
-        modal.querySelector('img').src = '';
-      }
+    const closeModal = () => {
+      if (!modal || !placeholder) return;
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
+      placeholder.src = '';
+      if (backdrop) backdrop.style.backgroundImage = '';
+      returnFocus?.focus();
     };
 
     const nextEvent = () => {
-      const current = images[Array.from(images).findIndex((image) => image.src === modal.querySelector('img').src)];
-      const next = images[Array.from(images).indexOf(current) + 1] ?? images[0];
-      if (next) {
-        load(next);
-      }
+      if (!placeholder) return;
+      const currentIndex = images.findIndex((image) => image.src === placeholder.src);
+      load(images[(currentIndex + 1) % images.length]);
     };
 
     const prevEvent = () => {
-      const current = images[Array.from(images).findIndex((image) => image.src === modal.querySelector('img').src)];
-      const prev = images[Array.from(images).indexOf(current) - 1] ?? images[images.length - 1];
-      if (prev) {
-        load(prev);
-      }
+      if (!placeholder) return;
+      const currentIndex = images.findIndex((image) => image.src === placeholder.src);
+      load(images[(currentIndex - 1 + images.length) % images.length]);
     };
 
     images.forEach((image) => {
-      image.addEventListener('click', () => load(image));
+      image.addEventListener('click', () => {
+        returnFocus = image;
+        load(image, true);
+      });
+      image.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        returnFocus = image;
+        load(image, true);
+      });
     });
 
-    close.addEventListener('click', (event) => {
-      closeEvent(event);
+    close?.addEventListener('click', closeModal);
+
+    modal?.addEventListener('click', (event) => {
+      if (event.target === modal || event.target === backdrop) closeModal();
     });
 
-    modal.addEventListener('click', (event) => {
-      closeEvent(event);
-    });
+    next?.addEventListener('click', nextEvent);
 
-    next.addEventListener('click', () => {
-      nextEvent();
-    });
-
-    prev.addEventListener('click', () => {
-      prevEvent();
-    });
+    prev?.addEventListener('click', prevEvent);
 
     window.addEventListener('keydown', (event) => {
+      if (!modal || modal.classList.contains('hidden')) return;
       if (event.key === 'Escape') {
-        modal.classList.add('hidden');
-        modal.querySelector('img').src = '';
+        closeModal();
       }
       if (event.key === 'ArrowRight') {
         nextEvent();

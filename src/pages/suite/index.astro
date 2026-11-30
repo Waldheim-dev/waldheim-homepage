@@ -6,6 +6,7 @@ import AnswerFirstBox from '../../components/AnswerFirstBox.astro';
 import SolutionDirectorySection from '../../components/SolutionDirectorySection.astro';
 import TrackedButton from '../../components/TrackedButton.astro';
 import { ALL_SUITE_SOLUTIONS } from '../../consts/seoCatalog';
+import { SUITE_ADDON_PRICING } from '../../consts/suitePricing';
 
 import { SchemaUtils } from '../../utils/schema';
 
@@ -650,7 +651,7 @@ const complianceItems = [
   <!-- Module Grid -->
   <AnswerFirstBox
     question="Was kostet die Waldheim Suite (ERP, CRM, DMS & E-Rechnung) und wie schnell ist sie einsatzbereit?"
-    directAnswer="Die Waldheim Suite kostet ab 29 € pro Seat und Monat im Starter-Tarif, 59 € im Professional-Tarif und 89 € im Enterprise-Tarif. Für WEG-Einheiten, Fahrzeuge und erweiterten HelpDesk können zusätzliche Einheitspreise anfallen. Die Suite ist monatlich kündbar."
+    directAnswer={`Die Waldheim Suite kostet ab 29 € pro Seat und Monat im Starter-Tarif, 59 € im Professional-Tarif und 89 € im Enterprise-Tarif. Properties ist als unverbindlicher Richtpreis mit ${SUITE_ADDON_PRICING.properties.perUnitMonthly} € je WEG-Einheit/Monat kalkuliert (20 Einheiten = 60 €). Für Fahrzeuge und erweiterten HelpDesk können weitere Richtpreise anfallen. Die Suite ist monatlich kündbar.`}
     price="Ab 29 € / Seat / Monat"
     priceSubtext="Monatlich kündbar · 14 Tage testen"
     duration="14 Tage"
@@ -1513,7 +1514,7 @@ const complianceItems = [
                 max="100"
                 value="5"
                 step="1"
-                class="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#0ea5e9] bg-meg-border-dark"
+                class="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-meg-accent bg-meg-border-dark"
               />
               <div
                 class="flex justify-between text-[10px] text-meg-text-secondary mt-1"
@@ -1523,6 +1524,22 @@ const complianceItems = [
                 >
               </div>
             </div>
+
+            <fieldset class="space-y-3 rounded-2xl border border-meg-border-dark bg-white/70 p-4">
+              <legend class="px-1 text-sm font-bold text-meg-text-primary-dark">Optionale Fachmodule · monatliche Richtpreise</legend>
+              <label class="grid grid-cols-[1fr_7rem] items-center gap-3 text-sm text-meg-text-secondary" for="calc-units">
+                <span>WEG-Einheiten · {SUITE_ADDON_PRICING.properties.perUnitMonthly} € je Einheit</span>
+                <input id="calc-units" type="number" min="0" max="2000" step="1" value="0" data-price={SUITE_ADDON_PRICING.properties.perUnitMonthly} class="w-full rounded-lg border border-meg-border-dark bg-white px-3 py-2 text-right font-semibold text-meg-text-primary-dark focus:border-meg-accent focus:outline-none focus:ring-2 focus:ring-meg-accent/20" />
+              </label>
+              <label class="grid grid-cols-[1fr_7rem] items-center gap-3 text-sm text-meg-text-secondary" for="calc-vehicles">
+                <span>Fahrzeuge · 5 € / Fahrzeug</span>
+                <input id="calc-vehicles" type="number" min="0" max="2000" step="1" value="0" data-price={SUITE_ADDON_PRICING.fleet.perVehicleMonthly} class="w-full rounded-lg border border-meg-border-dark bg-white px-3 py-2 text-right font-semibold text-meg-text-primary-dark focus:border-meg-accent focus:outline-none focus:ring-2 focus:ring-meg-accent/20" />
+              </label>
+              <label class="grid grid-cols-[1fr_7rem] items-center gap-3 text-sm text-meg-text-secondary" for="calc-agents">
+                <span>Helpdesk-Support-Agents · 25 € / Agent</span>
+                <input id="calc-agents" type="number" min="0" max="2000" step="1" value="0" data-price={SUITE_ADDON_PRICING.helpdesk.perAgentMonthly} class="w-full rounded-lg border border-meg-border-dark bg-white px-3 py-2 text-right font-semibold text-meg-text-primary-dark focus:border-meg-accent focus:outline-none focus:ring-2 focus:ring-meg-accent/20" />
+              </label>
+            </fieldset>
 
           </div>
 
@@ -1554,6 +1571,18 @@ const complianceItems = [
                   class="text-meg-text-primary-dark font-bold">€145</span
                 >
               </div>
+              <div class="flex justify-between gap-4 text-meg-text-secondary">
+                <span id="calc-breakdown-units">Keine Properties-Einheiten</span>
+                <span class="font-bold text-meg-text-primary-dark" id="calc-breakdown-units-total">€0</span>
+              </div>
+              <div class="flex justify-between gap-4 text-meg-text-secondary">
+                <span id="calc-breakdown-vehicles">Keine Fahrzeuge</span>
+                <span class="font-bold text-meg-text-primary-dark" id="calc-breakdown-vehicles-total">€0</span>
+              </div>
+              <div class="flex justify-between gap-4 text-meg-text-secondary">
+                <span id="calc-breakdown-agents">Keine Helpdesk-Agents</span>
+                <span class="font-bold text-meg-text-primary-dark" id="calc-breakdown-agents-total">€0</span>
+              </div>
             </div>
 
             <a
@@ -1574,10 +1603,10 @@ const complianceItems = [
             </a>
 
             <p class="text-center text-meg-text-secondary text-xs mt-4">
-              Aktuell wird nach § 19 UStG keine Umsatzsteuer gesondert
-              ausgewiesen; bei einem Statuswechsel werden Preis- und
-              Steuerangaben vor der Bestellung transparent aktualisiert. ·
-              Monatlich kündbar
+              Add-on-Beträge sind unverbindliche Richtpreise. Verbindlich sind
+              erst die vor dem Abschluss im Bestellprozess ausgewiesenen Mengen
+              und Preise. Aktuell wird nach § 19 UStG keine Umsatzsteuer
+              gesondert ausgewiesen. · Monatlich kündbar
             </p>
           </div>
         </div>
@@ -1655,26 +1684,60 @@ const complianceItems = [
   const breakdownBase = document.getElementById('calc-breakdown-base')!;
   const tierBtns =
     document.querySelectorAll<HTMLButtonElement>('.calc-tier-btn');
+  const addonInputs = {
+    units: document.getElementById('calc-units') as HTMLInputElement,
+    vehicles: document.getElementById('calc-vehicles') as HTMLInputElement,
+    agents: document.getElementById('calc-agents') as HTMLInputElement,
+  };
+  const addonOutputs = {
+    units: document.getElementById('calc-breakdown-units')!,
+    unitsTotal: document.getElementById('calc-breakdown-units-total')!,
+    vehicles: document.getElementById('calc-breakdown-vehicles')!,
+    vehiclesTotal: document.getElementById('calc-breakdown-vehicles-total')!,
+    agents: document.getElementById('calc-breakdown-agents')!,
+    agentsTotal: document.getElementById('calc-breakdown-agents-total')!,
+  };
 
   let currentPrice = 29;
-  let currentTier = 'starter';
 
   function updateCalc() {
-    const seats = parseInt(seatsInput.value) || 1;
+    const seats = Math.max(1, parseInt(seatsInput.value, 10) || 1);
 
     seatsDisplay.textContent = seats.toString();
 
     const basePrice = seats * currentPrice;
+    const count = (input: HTMLInputElement) =>
+      Math.min(Number(input.max), Math.max(0, Math.floor(Number(input.value) || 0)));
+    const units = count(addonInputs.units);
+    const vehicles = count(addonInputs.vehicles);
+    const agents = count(addonInputs.agents);
+    const propertiesUnit = Number(addonInputs.units.dataset.price || 0);
+    const vehiclePrice = Number(addonInputs.vehicles.dataset.price || 0);
+    const agentPrice = Number(addonInputs.agents.dataset.price || 0);
+    const propertiesTotal = units * propertiesUnit;
+    const vehiclesTotal = vehicles * vehiclePrice;
+    const agentsTotal = agents * agentPrice;
 
     breakdownSeats.textContent = `${seats} Seat${seats > 1 ? 's' : ''} × €${currentPrice}`;
     breakdownBase.textContent = `€${basePrice}`;
-    totalEl.textContent = `€${basePrice}`;
+    addonOutputs.units.textContent = units
+      ? `${units} WEG-Einheiten × €${propertiesUnit}`
+      : 'Keine WEG-Einheiten';
+    addonOutputs.unitsTotal.textContent = `€${propertiesTotal}`;
+    addonOutputs.vehicles.textContent = vehicles
+      ? `${vehicles} Fahrzeuge × €${vehiclePrice}`
+      : 'Keine Fahrzeuge';
+    addonOutputs.vehiclesTotal.textContent = `€${vehiclesTotal}`;
+    addonOutputs.agents.textContent = agents
+      ? `${agents} Support-Agents × €${agentPrice}`
+      : 'Keine Helpdesk-Agents';
+    addonOutputs.agentsTotal.textContent = `€${agentsTotal}`;
+    totalEl.textContent = `€${basePrice + propertiesTotal + vehiclesTotal + agentsTotal}`;
   }
 
   tierBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       currentPrice = parseInt(btn.dataset.price || '29');
-      currentTier = btn.dataset.tier || 'starter';
       seatsInput.disabled = false;
       tierBtns.forEach((b) => {
         b.className =
@@ -1687,6 +1750,9 @@ const complianceItems = [
   });
 
   seatsInput?.addEventListener('input', updateCalc);
+  Object.values(addonInputs).forEach((input) => {
+    input.addEventListener('input', updateCalc);
+  });
 
   // Initial calculation
   updateCalc();

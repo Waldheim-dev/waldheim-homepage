@@ -13,6 +13,7 @@ import TrackedButton from '../components/TrackedButton.astro';
 import FreeTools from '../components/FreeTools.astro';
 import SolutionDirectorySection from '../components/SolutionDirectorySection.astro';
 import { ALL_SERVICE_SOLUTIONS, ALL_SUITE_SOLUTIONS } from '../consts/seoCatalog';
+import { getExperienceLabel } from '../consts/experience';
 
 // SEO & Meta (High-CTR: Suchbegriff vorne + Einstiegspreis im Titel, < 68 Zeichen)
 const titel = 'Beratung, Software & Waldheim Suite | Waldheim.dev';
@@ -113,7 +114,7 @@ const breadCrumbSchema = SchemaUtils.getBreadcrumbSchema([
     >
       <div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 text-center sm:grid-cols-4">
         <div>
-          <p class="font-black text-meg-text-primary-dark">10+ Jahre</p>
+          <p class="font-black text-meg-text-primary-dark">{getExperienceLabel()} Jahre</p>
           <p class="mt-1 text-sm text-meg-text-secondary">IT-Erfahrung</p>
         </div>
         <div>
@@ -603,7 +604,7 @@ const breadCrumbSchema = SchemaUtils.getBreadcrumbSchema([
                     <i class="fa-solid fa-circle-check text-meg-accent mt-1"
                     ></i>
                     <span
-                      ><strong>10+ Jahre Full-Stack:</strong> Tiefgreifendes Verständnis
+                      ><strong>{getExperienceLabel()} Jahre Full-Stack:</strong> Tiefgreifendes Verständnis
                       der gesamten IT-Lieferkette.</span
                     >
                   </li>

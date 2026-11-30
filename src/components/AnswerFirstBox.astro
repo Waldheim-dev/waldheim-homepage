@@ -110,14 +110,14 @@ const labels = {
 ---
 
 <section
-  class="py-10 px-6 bg-meg-bg-dark border-b border-meg-border-dark/60"
+  class="py-8 px-6 bg-meg-bg-dark border-b border-meg-border-dark/60"
   aria-label="Direktantwort zu Preis und Dauer"
   data-answer-first="true"
 >
   <div class="mx-auto max-w-6xl">
-    <div class={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${theme.glow} bg-meg-surface-dark/70 backdrop-blur-xl border ${theme.border} p-6 sm:p-10 shadow-2xl`}>
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <span class={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-black uppercase tracking-wider ${theme.badgeBg}`}>
+    <div class={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${theme.glow} bg-meg-surface-dark/70 backdrop-blur-xl border ${theme.border} p-5 sm:p-7 shadow-sm`}>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span class={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[10px] font-bold uppercase tracking-wider ${theme.badgeBg}`}>
           <i class="fa-solid fa-bolt" aria-hidden="true"></i>
           {labels.badge}
         </span>
@@ -127,17 +127,17 @@ const labels = {
         </span>
       </div>
 
-      <h2 class="text-xl sm:text-2xl font-black tracking-tight text-meg-text-primary-dark mb-3">
+      <h2 class="text-lg sm:text-xl font-bold tracking-tight text-meg-text-primary-dark mb-2">
         {question}
       </h2>
 
       <!-- First paragraph explicitly answers query with Price & Duration for Google & AI Assistants -->
-      <p class="text-base sm:text-lg text-meg-text-primary-dark/95 leading-relaxed mb-8 font-medium">
+      <p class="text-sm sm:text-base text-meg-text-secondary leading-relaxed mb-6">
         {directAnswer}
       </p>
 
-      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded-2xl bg-meg-bg-dark/80 border border-meg-border-dark p-4 flex flex-col justify-between">
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-meg-bg-dark/55 border border-meg-border-dark/70 p-3 flex flex-col justify-between">
           <dt class="flex items-center gap-2.5 mb-2 text-xs font-bold uppercase tracking-wider text-meg-text-secondary">
             <span class={`size-8 rounded-lg border flex items-center justify-center shrink-0 ${theme.iconBg} ${theme.iconText}`}>
               <i class="fa-solid fa-tag text-sm" aria-hidden="true"></i>
@@ -150,7 +150,7 @@ const labels = {
           </dd>
         </div>
 
-        <div class="rounded-2xl bg-meg-bg-dark/80 border border-meg-border-dark p-4 flex flex-col justify-between">
+        <div class="rounded-xl bg-meg-bg-dark/55 border border-meg-border-dark/70 p-3 flex flex-col justify-between">
           <dt class="flex items-center gap-2.5 mb-2 text-xs font-bold uppercase tracking-wider text-meg-text-secondary">
             <span class={`size-8 rounded-lg border flex items-center justify-center shrink-0 ${theme.iconBg} ${theme.iconText}`}>
               <i class="fa-solid fa-stopwatch text-sm" aria-hidden="true"></i>
@@ -163,7 +163,7 @@ const labels = {
           </dd>
         </div>
 
-        <div class="rounded-2xl bg-meg-bg-dark/80 border border-meg-border-dark p-4 flex flex-col justify-between">
+        <div class="rounded-xl bg-meg-bg-dark/55 border border-meg-border-dark/70 p-3 flex flex-col justify-between">
           <dt class="flex items-center gap-2.5 mb-2 text-xs font-bold uppercase tracking-wider text-meg-text-secondary">
             <span class={`size-8 rounded-lg border flex items-center justify-center shrink-0 ${theme.iconBg} ${theme.iconText}`}>
               <i class="fa-solid fa-boxes-stacked text-sm" aria-hidden="true"></i>
@@ -175,7 +175,7 @@ const labels = {
           </dd>
         </div>
 
-        <div class="rounded-2xl bg-meg-bg-dark/80 border border-meg-border-dark p-4 flex flex-col justify-between">
+        <div class="rounded-xl bg-meg-bg-dark/55 border border-meg-border-dark/70 p-3 flex flex-col justify-between">
           <dt class="flex items-center gap-2.5 mb-2 text-xs font-bold uppercase tracking-wider text-meg-text-secondary">
             <span class={`size-8 rounded-lg border flex items-center justify-center shrink-0 ${theme.iconBg} ${theme.iconText}`}>
               <i class="fa-solid fa-location-dot text-sm" aria-hidden="true"></i>

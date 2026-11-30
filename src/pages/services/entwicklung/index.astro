@@ -11,6 +11,7 @@ import Blog from '../../../components/Blog.astro';
 import AnswerFirstBox from '../../../components/AnswerFirstBox.astro';
 import SolutionDirectorySection from '../../../components/SolutionDirectorySection.astro';
 import { getServiceSolutionsByCategory } from '../../../consts/seoCatalog';
+import { getExperienceLabel } from '../../../consts/experience';
 
 // SEO & Meta (High-CTR: Suchbegriff vorne + Einstiegspreis, < 68 Zeichen)
 const titel = 'Webentwicklung & Software Augsburg – ab 1.400 € | Waldheim.dev';
@@ -107,7 +108,7 @@ const faqSchema = SchemaUtils.getFAQSchema([
       description="Ob Unternehmens-Website, maßgeschneiderte Software oder praxisnahes AI-Engineering-Coaching: Gemeinsam entwickeln wir Lösungen für Ihre Anforderungen."
       gradient="blue"
       icon="fa-code"
-      badge="10+ Jahre Full-Stack · AI-Engineering"
+      badge={`${getExperienceLabel()} Jahre Full-Stack · AI-Engineering`}
     />
 
     <AnswerFirstBox
@@ -302,7 +303,7 @@ const faqSchema = SchemaUtils.getFAQSchema([
             <p class="text-meg-text-secondary text-xs">Ich bin nicht nur Entwickler, sondern Sparringspartner für Ihre Produktvision und Ihr Backlog-Management.</p>
           </article>
           <article class="gsap-fadein lg:col-span-2 bg-meg-surface-dark border border-meg-border-dark rounded-3xl p-8 hover:border-meg-accent/50 transition-all">
-            <h3 class="font-bold text-meg-text-primary-dark mb-4">10+ Jahre Erfahrung</h3>
+            <h3 class="font-bold text-meg-text-primary-dark mb-4">{getExperienceLabel()} Jahre Erfahrung</h3>
             <p class="text-meg-text-secondary text-xs">Vom Startup-MVP bis zum Enterprise-System – ich habe alle Fallstricke erlebt und weiß, wie man sie vermeidet.</p>
           </article>
         </div>
