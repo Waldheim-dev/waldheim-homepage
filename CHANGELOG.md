@@ -1,3 +1,35 @@
+# [26.24.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.23.2...26.24.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ci:** use Node 26 for semantic-release ([d223340](https://github.com/Waldheim-dev/waldheim-homepage/commit/d22334013fbdb74732252b0760a77e662d87d95e))
+* **deps:** update astro monorepo (@astrojs/sitemap v3.7.6, astro v7.4.13) ([440ff0b](https://github.com/Waldheim-dev/waldheim-homepage/commit/440ff0b31d29d70ea01f41596de0902c83743f88))
+* **deps:** update dependency @axe-core/playwright to ^4.14.1 ([4db212a](https://github.com/Waldheim-dev/waldheim-homepage/commit/4db212ad7181c49a29350de2b20cf620d8efa8f7))
+* **deps:** update dependency @google/genai to v3 ([d480f2c](https://github.com/Waldheim-dev/waldheim-homepage/commit/d480f2c02e134defaa62abcc159721effc562dbd))
+* **deps:** update dependency @puppeteer/browsers to v3.3.0 ([d7eb929](https://github.com/Waldheim-dev/waldheim-homepage/commit/d7eb9296fb55a777cdd8f4c6daad655763cdfdd4))
+* **deps:** update dependency astro-compress to v2.4.4 ([8af0fc1](https://github.com/Waldheim-dev/waldheim-homepage/commit/8af0fc1c5a3cd043f2a4abd176ee84fb6124edd0))
+* **deps:** update dependency eslint to v10.16.0 ([a9875a8](https://github.com/Waldheim-dev/waldheim-homepage/commit/a9875a826a8f6ad7bc1ad0e1b465b053c66e1865))
+* **deps:** update dependency eslint-config-prettier to v10.1.9 ([0df0972](https://github.com/Waldheim-dev/waldheim-homepage/commit/0df097264d597b2432310b29b206342477a68879))
+* **deps:** update dependency eslint-plugin-astro to v3.2.3 ([203c144](https://github.com/Waldheim-dev/waldheim-homepage/commit/203c144388d3e1f04d8ba2d4511937d035dad3ca))
+* **deps:** update dependency openai to v7.62.0 ([1471aae](https://github.com/Waldheim-dev/waldheim-homepage/commit/1471aae8d6fcf734e2c732669ab4893630e77bb8))
+* **deps:** update dependency openai to v7.63.0 ([5fe836f](https://github.com/Waldheim-dev/waldheim-homepage/commit/5fe836fa8d11076bad84a2837b43c43a8c8e700f))
+* **deps:** update dependency openai to v7.65.0 ([a665d7f](https://github.com/Waldheim-dev/waldheim-homepage/commit/a665d7f9834a00a617a4f6bbcf402543bf60a18f))
+* **deps:** update dependency semantic-release to v26 ([dc527ba](https://github.com/Waldheim-dev/waldheim-homepage/commit/dc527ba99427c43b5e2e5604d3272e5357aea0a6))
+* **deps:** update dependency sharp to v0.35.6 ([69940bf](https://github.com/Waldheim-dev/waldheim-homepage/commit/69940bf174fcd29a2498742d907be00c22810f48))
+* **deps:** update pnpm to v12.23.0 ([b0c2271](https://github.com/Waldheim-dev/waldheim-homepage/commit/b0c2271950c55b4e428afb844558621164ecbcac))
+* **deps:** update typescript-eslint monorepo (@typescript-eslint/eslint-plugin v8.73.0, @typescript-eslint/parser v8.73.0) ([aaa6c9d](https://github.com/Waldheim-dev/waldheim-homepage/commit/aaa6c9d85f0c0f3659f7d4c1d1d0b83118de3f07))
+* **deps:** update typescript-eslint monorepo (@typescript-eslint/eslint-plugin v8.74.0, @typescript-eslint/parser v8.74.0) ([0aff885](https://github.com/Waldheim-dev/waldheim-homepage/commit/0aff885ac592d1c915499d114a91aa1d2fe692aa))
+* **homepage:** align pricing and terms with suite processes ([038f7e9](https://github.com/Waldheim-dev/waldheim-homepage/commit/038f7e984eb97e82eac0cb88a83ccb289cd1fc77))
+* **homepage:** improve accessibility and conversion consistency ([14834c3](https://github.com/Waldheim-dev/waldheim-homepage/commit/14834c31e5c02cac210d7e144f3edfb714004c53))
+
+
+### Features
+
+* **homepage:** complete site-wide light-green redesign ([3553945](https://github.com/Waldheim-dev/waldheim-homepage/commit/3553945205c06ed1fbe6a8dfc6c5b6eeeef2e6a5))
+* **homepage:** finalize conversion and AWS branding ([426124f](https://github.com/Waldheim-dev/waldheim-homepage/commit/426124f449f9fd63fa5fa0b640630d87dab9d701))
+* **homepage:** refresh light-green conversion experience ([370d996](https://github.com/Waldheim-dev/waldheim-homepage/commit/370d9967a31bdbe859e06a508330ddb8e86dd219)), closes [hi#traffic](https://github.com/hi/issues/traffic)
+
 ## [26.23.2](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.23.1...26.23.2) (2026-11-19)
 
 
