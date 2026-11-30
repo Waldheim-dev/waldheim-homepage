@@ -123,24 +123,24 @@ if (nextYear) {
       <div class="py-8 border-b border-meg-border-dark gsap-fadein bg-meg-bg-dark">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
           <div class="bg-meg-surface-dark/50 backdrop-blur-xl border border-meg-border-dark rounded-2xl p-6 shadow-sm">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-y-4 sm:flex-nowrap">
               <div class="flex-1">
                 {previousYearProject ? (
                   <a 
                     href={`/referenzen/${previousYear}/`} 
                     class="group inline-flex items-center gap-3 text-slate-400 hover:text-meg-accent transition-all"
-                    aria-label={`Vorjahresprojekt: ${previousYearProject.data.title}`}
                   >
                     <div class="flex items-center justify-center size-10 rounded-full bg-meg-surface-dark border border-meg-border-dark group-hover:border-meg-accent/50 group-hover:bg-meg-accent/10 transition-all">
                       <i class="fa-solid fa-arrow-left text-meg-accent" aria-hidden="true"></i>
                     </div>
                     <div class="text-left">
-                      <div class="text-[10px] uppercase tracking-wider opacity-60">Vorheriges Jahr</div>
+                      <div class="text-[10px] uppercase tracking-wider text-meg-text-secondary">Vorheriges Jahr</div>
                       <div class="font-semibold text-meg-text-primary-dark">{previousYearProject.data.year || previousYearProject.data.title}</div>
                     </div>
+                    <span class="sr-only">: {previousYearProject.data.title}</span>
                   </a>
                 ) : (
-                  <div class="opacity-30 flex items-center gap-3">
+                  <div class="flex items-center gap-3 text-meg-text-secondary">
                     <div class="size-10 rounded-full border border-meg-border-dark flex items-center justify-center">
                       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                     </div>
@@ -149,7 +149,7 @@ if (nextYear) {
                 )}
               </div>
               
-              <div class="flex-shrink-0 text-center px-6 border-x border-meg-border-dark">
+              <div class="order-first w-full border-b border-meg-border-dark pb-4 sm:order-none sm:w-auto sm:flex-shrink-0 sm:border-x sm:border-b-0 sm:px-6 sm:pb-0">
                 <div class="flex items-center gap-3">
                   <div class="p-2 rounded-lg bg-meg-accent/10 text-meg-accent">
                     <i class="fa-solid fa-calendar-days text-xl" aria-hidden="true"></i>
@@ -166,18 +166,18 @@ if (nextYear) {
                   <a 
                     href={`/referenzen/${nextYear}/`} 
                     class="group inline-flex items-center gap-3 text-slate-400 hover:text-meg-accent transition-all flex-row-reverse"
-                    aria-label={`Folgejahresprojekt: ${nextYearProject.data.title}`}
                   >
                     <div class="flex items-center justify-center size-10 rounded-full bg-meg-surface-dark border border-meg-border-dark group-hover:border-meg-accent/50 group-hover:bg-meg-accent/10 transition-all">
                       <i class="fa-solid fa-arrow-right text-meg-accent" aria-hidden="true"></i>
                     </div>
                     <div class="text-right">
-                      <div class="text-[10px] uppercase tracking-wider opacity-60">Nächstes Jahr</div>
+                      <div class="text-[10px] uppercase tracking-wider text-meg-text-secondary">Nächstes Jahr</div>
                       <div class="font-semibold text-meg-text-primary-dark">{nextYearProject.data.year || nextYearProject.data.title}</div>
                     </div>
+                    <span class="sr-only">: {nextYearProject.data.title}</span>
                   </a>
                 ) : (
-                  <div class="opacity-30 flex items-center gap-3 flex-row-reverse">
+                  <div class="flex items-center gap-3 flex-row-reverse text-meg-text-secondary">
                     <div class="size-10 rounded-full border border-meg-border-dark flex items-center justify-center">
                       <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </div>
@@ -243,7 +243,7 @@ if (nextYear) {
             <dl class="mt-10 flex flex-wrap gap-8 border-t border-meg-border-dark pt-10">
               {overview.map((item) => (
                 <div class="bg-meg-surface-dark/30 rounded-xl p-4 border border-meg-border-dark shadow-sm">
-                  <dt class="text-xs font-bold uppercase tracking-wider text-slate-400 opacity-70">
+                  <dt class="text-xs font-bold uppercase tracking-wider text-meg-text-secondary">
                     {item.title}
                   </dt>
                   <dd class="mt-1 text-2xl font-black tracking-tight text-meg-accent">

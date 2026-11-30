@@ -241,6 +241,7 @@ html {
     --tw-prose-pre-bg: var(--color-meg-surface-dark);
     --tw-prose-th-borders: var(--color-meg-border-dark);
     --tw-prose-td-borders: var(--color-meg-border-dark);
+    overflow-wrap: anywhere;
 }
 
 .prose pre, .prose-invert pre {
@@ -291,6 +292,11 @@ html {
     background-color: transparent !important;
     border: 0 !important;
     color: #f8fafc !important;
+}
+
+/* Shiki's default comment color is too dim on the dark code background. */
+:root[data-theme='light'] .prose pre span[style*='#6a737d' i] {
+    color: #a4afbd !important;
 }
 
 .prose h1, .prose-invert h1 {

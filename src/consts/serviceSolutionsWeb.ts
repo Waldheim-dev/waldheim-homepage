@@ -26,7 +26,7 @@ export const SERVICE_SOLUTIONS_WEB: SolutionPageData[] = [
     durationSubtext: 'Je nach Seitenumfang bis Go-Live',
     deliverableLabel: 'Design, Entwicklung, SEO/GEO & 95+ Speed',
     packagesHeading: 'Was kostet Ihre Website? 3 klare Festpreis-Pakete',
-    packagesSubheading: 'Dank 10x AI-Engineering und direkter Senior-Umsetzung ohne Agentur-Wasserkopf sparen Sie 40–60 % gegenüber klassischen Digitalagenturen.',
+    packagesSubheading: 'Direkte Zusammenarbeit und klar abgegrenzte Pakete helfen Ihnen, Umfang und Budget frühzeitig einzuordnen.',
     packages: [
       {
         name: 'Express Landingpage',
@@ -141,7 +141,7 @@ export const SERVICE_SOLUTIONS_WEB: SolutionPageData[] = [
       },
       {
         question: 'Warum bin ich durch § 19 UStG günstiger als Agenturen?',
-        answer: 'Als Kleinunternehmer gemäß § 19 UStG berechne ich keine Umsatzsteuer. Kombiniert mit meiner 10x KI-gestützten Entwicklung erhalten Sie Senior-Architektur zu einem Bruchteil üblicher Agenturpreise.',
+        answer: 'Aktuell wird gemäß § 19 UStG keine Umsatzsteuer gesondert ausgewiesen. Umfang und Preis werden im Angebot transparent festgehalten.',
       },
     ],
   },
@@ -372,8 +372,8 @@ export const SERVICE_SOLUTIONS_WEB: SolutionPageData[] = [
       },
       {
         icon: 'fa-rocket',
-        title: '10x Produktivität durch KI',
-        description: 'Eigene AI-Review-Pipelines und Agent-Workflows beschleunigen die Entwicklung drastisch bei gleichzeitig höherer Testabdeckung.',
+        title: 'KI-gestützte Entwicklungsarbeit',
+        description: 'AI-Review-Pipelines und Agent-Workflows unterstützen Entwicklung und Qualitätsprüfung.',
       },
       {
         icon: 'fa-location-dot',
@@ -522,7 +522,7 @@ export const SERVICE_SOLUTIONS_WEB: SolutionPageData[] = [
     comparisonRows: [
       { criteria: 'Lizenzkosten bei 50 Nutzern', waldheim: '0 € Lizenzgebühr (Ihr eigener Code)', statusQuo: '30.000 € – 60.000 € pro Jahr' },
       { criteria: 'Passgenauigkeit', waldheim: '100 % auf Ihren Prozess zugeschnitten', statusQuo: 'Teure Workarounds um Standard-Limits' },
-      { criteria: 'Entwicklungsgeschwindigkeit', waldheim: '4–8 Wochen durch 10x AI-Engineering', statusQuo: '6–18 Monate klassische Entwicklung' },
+      { criteria: 'Projektdauer', waldheim: '4–8 Wochen für einen abgegrenzten MVP', statusQuo: 'Abhängig von Umfang und Abstimmung' },
       { criteria: 'Code-Qualität', waldheim: 'TDD, SonarQube, Trivy & Clean Architecture', statusQuo: 'Oft ungetesteter Agentur-Code' },
     ],
     faqs: [
@@ -557,11 +557,11 @@ export const SERVICE_SOLUTIONS_WEB: SolutionPageData[] = [
     description: 'Praxisnahes KI-Coaching für Entwicklerteams: GitHub Copilot, AI Code Reviews, Agent Skills & MCP-Workflows für messbar schnellere Releases ab 1.400 €.',
     keywords: 'KI Coaching Entwicklerteams, AI Engineering Coaching, GitHub Copilot Schulung, KI in der Softwareentwicklung Workshop, AI Code Review Automation',
     badge: 'Hands-on am echten Projektcode · PSM II & IHK-Ausbilder',
-    h1Subtitle: 'Vom Autocomplete zum 10x AI-Engineering –',
+    h1Subtitle: 'Vom Autocomplete zu passenden KI-Workflows –',
     h1Title: 'KI-Coaching für Entwicklerteams',
-    heroDesc: 'Die meisten Teams nutzen nur 10 % des Potenzials von GitHub Copilot, Claude & Cursor. Als Senior Architect und zertifizierter Ausbilder richte ich mit Ihrem Team produktive Agent-Workflows, Custom Instructions und AI-Reviews direkt an Ihrer Codebasis ein.',
+    heroDesc: 'Als Senior Architect und zertifizierter Ausbilder richte ich mit Ihrem Team passende Agent-Workflows, Custom Instructions und AI-Reviews direkt an Ihrer Codebasis ein.',
     question: 'Was kostet ein KI-Coaching für Entwicklerteams und was bringt es konkret?',
-    directAnswer: 'Ein praxisnahes KI-Coaching für Entwicklerteams kostet bei Waldheim.dev ab 1.400 € für einen 2-tägigen Intensiv-Setup-Sprint (oder 700 € für einen 1-Tages-Workshop) und ab 3.500 € für ein 4-wöchiges Team-Enablement am echten Produktionscode. Bereits nach der ersten Woche sparen Entwickler typischerweise 30–60 % Zeit bei Boilerplate, Tests, Refactorings und Code-Reviews – bei gleichzeitig höherer Testabdeckung.',
+    directAnswer: 'Ein praxisnahes KI-Coaching für Entwicklerteams kostet bei Waldheim.dev ab 1.400 € für einen 2-tägigen Intensiv-Setup-Sprint (oder 700 € für einen 1-Tages-Workshop) und ab 3.500 € für ein 4-wöchiges Team-Enablement am echten Produktionscode. Wir erarbeiten passende Workflows für Tests, Refactorings und Code-Reviews.',
     priceLabel: 'Ab 1.400 € (2-Tage-Sprint)',
     priceSubtext: 'Oder 700 € Kompakt-Workshop',
     durationLabel: '2 Tage bis 4 Wochen',
@@ -586,7 +586,7 @@ export const SERVICE_SOLUTIONS_WEB: SolutionPageData[] = [
         ],
       },
       {
-        name: '10x Team-Transformation',
+        name: 'Team-Enablement',
         badge: 'Empfohlen',
         price: '3.500 €',
         priceUnit: 'Festpreis (4 Wochen)',
@@ -684,7 +684,7 @@ export const SERVICE_SOLUTIONS_WEB: SolutionPageData[] = [
     description: 'Website-Relaunch nach dem Answer-First-Prinzip: Ab 2.800 € in 2–4 Wochen. Mehr Google-Impressionen, KI-Zitate (GEO) & Klicks durch Preise im Titel.',
     keywords: 'Website Relaunch SEO, GEO Optimierung KI Suche, Answer First Website, Google AI Overviews Optimierung, Website neu aufbauen lassen Augsburg',
     badge: 'Das Erfolgsmodell für Google & KI-Assistenten (GEO)',
-    h1Subtitle: 'Von unsichtbar zu 10x mehr Impressionen & Anfragen –',
+    h1Subtitle: 'Eine klare Website für relevante Suchanfragen –',
     h1Title: 'Website-Relaunch mit SEO & KI-Sichtbarkeit',
     heroDesc: 'Warum werden manche Websites 400-mal am Tag bei Google und in KI-Antworten gezeigt und andere kaum gefunden? Weil sie echte Kundenfragen sofort im ersten Absatz mit Preis und Dauer beantworten.',
     question: 'Was kostet ein SEO- & GEO-optimierter Website-Relaunch und wie lange dauert er?',
@@ -695,7 +695,7 @@ export const SERVICE_SOLUTIONS_WEB: SolutionPageData[] = [
     durationSubtext: 'Inkl. Google- & Bing-Indexierung',
     deliverableLabel: '15–60 Frage-Seiten, High-CTR-Titel & llms.txt',
     packagesHeading: 'Relaunch-Pakete für maximale Google- & KI-Sichtbarkeit',
-    packagesSubheading: 'Wir bauen Ihre Website nach genau dem System auf, das nachweislich innerhalb weniger Wochen die Indexierung und KI-Einblendungen vervielfacht.',
+    packagesSubheading: 'Wir strukturieren Ihre Website um Kundenfragen, nachvollziehbare Inhalte und technische Grundlagen für Suchmaschinen.',
     packages: [
       {
         name: 'Quick-Win CTR & GEO Audit',

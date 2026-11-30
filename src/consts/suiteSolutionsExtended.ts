@@ -194,7 +194,7 @@ export const SUITE_SOLUTIONS_EXTENDED: SolutionPageData[] = [
     ],
     valuePropsHeading: 'Warum Kunden und Innendienst das Portal lieben',
     valueProps: [
-      { icon: 'fa-file-arrow-down', title: '60 % weniger Routine-Rückfragen', description: 'Fragen wie „Können Sie mir die Rechnung nochmal schicken?“ oder „Wie ist der Stand meiner Anfrage?“ erledigen sich im Portal von selbst.' },
+      { icon: 'fa-file-arrow-down', title: 'Self-Service für Routinefragen', description: 'Kunden können Rechnungen und den Stand ihrer Anfragen im Portal einsehen.' },
       { icon: 'fa-clock', title: 'Klare SLA-Transparenz', description: 'Sowohl Ihr Team als auch der Kunde sehen transparent, wer verantwortlich ist und bis wann eine Rückmeldung erfolgt.' },
       { icon: 'fa-credit-card', title: 'Stripe- & Rechnungs-Integration', description: 'Offene Forderungen, Zahlungsmethoden und Abo-Upgrades sind direkt im Kundenkonto einsehbar.' },
       { icon: 'fa-shield-halved', title: 'Strikte Mandantentrennung', description: 'Jeder Kunden-Account sieht ausschließlich seine eigenen Tickets, Rechnungen und freigegebenen Dokumente.' },

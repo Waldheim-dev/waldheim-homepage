@@ -126,6 +126,34 @@ test.describe('Suite conversion pages', () => {
     await expect(page.getByText('24h-SLA', { exact: false })).toHaveCount(0);
   });
 
+  test('does not claim unverified ratings or support savings', async ({ page }) => {
+    for (const path of ['/astro-ai-llms-txt/', '/ausgabeschein-generator/']) {
+      await page.goto(path);
+      const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+      expect(schemas.length, path).toBeGreaterThan(0);
+      expect(schemas.join(' '), path).not.toContain('aggregateRating');
+    }
+
+    await page.goto('/suite/kundenportal-ticketing-software/');
+    await expect(page.getByText('60 % weniger Routine-Rückfragen')).toHaveCount(0);
+  });
+
+  test('routes customization requests to the contact form', async ({ page }) => {
+    await page.goto('/ausgabeschein-generator/');
+    await expect(page.getByRole('link', { name: 'Customizing anfragen' })).toHaveAttribute('href', '/kontakt/');
+  });
+
+  test('does not promise unverified tenfold productivity on key service pages', async ({ page }) => {
+    for (const path of ['/', '/services/entwicklung/', '/services/devsecops/', '/services/website-kosten/', '/ueber-mich/']) {
+      await page.goto(path);
+      await expect(page.locator('body'), path).not.toContainText(/10x|10-fach|1[.,]000\s*%/i);
+      const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+      expect(schemas.join(' '), path).not.toMatch(/10x|10-fach|1[.,]000\s*%/i);
+    }
+    await page.goto('/services/cloud-kosten-senken-finops/');
+    await expect(page.locator('body')).not.toContainText(/20\s*%?\s*(?:–|bis|-)\s*45\s*%/i);
+  });
+
   test('colors the privacy switch when enabled', async ({ page }) => {
     await page.goto('/kontakt/');
 
@@ -146,6 +174,36 @@ test.describe('Suite conversion pages', () => {
 
     await expect(page.getByText(/0,30\s?€ je Einheit/i).first()).toBeVisible();
     await expect(page.getByText(/1,00\s?€/i)).toHaveCount(0);
+  });
+
+  test('uses the brand accent for highlighted solution package actions', async ({ page }) => {
+    await page.goto('/suite/crm-mittelstand-dsgvo/');
+
+    await expect(
+      page.locator('#pakete').getByRole('link', { name: 'CRM 14 Tage kostenlos testen' }),
+    ).toHaveCSS('background-color', 'rgb(54, 101, 68)');
+  });
+
+  test('presents the solution directory as a readable list with working links', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const directory = page.locator('#alle-loesungen');
+    const entries = directory.getByRole('listitem');
+    await expect(entries).toHaveCount(15);
+    const entry = entries.filter({ has: page.getByRole('heading', { name: /E-Rechnung-Software/ }) });
+    await expect(entry.getByText('Ab 29 € / Seat / Monat')).toBeVisible();
+    await expect(entry.getByRole('link')).toHaveAttribute('href', '/suite/e-rechnung-software/');
+    await entry.getByRole('link').focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/suite\/e-rechnung-software\/$/);
+
+    await page.goto('/suite/preise/');
+    const suiteDirectory = page.locator('#suite-preis-fragen');
+    await expect(suiteDirectory.getByRole('listitem')).toHaveCount(16);
+    await expect(
+      suiteDirectory.getByRole('link', { name: /WEG.*Hausverwaltung/i }),
+    ).toHaveAttribute('href', '/suite/weg-verwaltung-software/');
   });
 
   test('does not advertise an unconfigured early-adopter discount', async ({
