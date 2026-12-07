@@ -214,8 +214,8 @@ importers:
         specifier: 7.3.1
         version: 7.3.1
       '@google/genai':
-        specifier: 3.6.1
-        version: 3.6.1(supports-color@7.2.0)
+        specifier: 3.7.0
+        version: 3.7.0(supports-color@7.2.0)
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -719,8 +719,8 @@ packages:
       '@modelcontextprotocol/sdk':
         optional: true
 
-  '@google/genai@3.6.1':
-    resolution: {integrity: sha512-DQIkZkl+VoZc+RUSaJ41vRuywjQDpP0t/oUf5/ddQhNW6JsPjVULW2EgHmuJ1mrr6ACtrmUdPlqtNXF1yfKySg==}
+  '@google/genai@3.7.0':
+    resolution: {integrity: sha512-WiPge/smwzi7Mzg9q1UrUs5R9nNWkpvLf0eBwcBz3FPHomygGFnJ7A9/BxTNgyvr26Jx/kBpURSMa+nB7DBe/g==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@modelcontextprotocol/sdk': ^1.25.2
@@ -5937,7 +5937,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@google/genai@3.6.1(supports-color@7.2.0)':
+  '@google/genai@3.7.0(supports-color@7.2.0)':
     dependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
       p-retry: 4.6.2
