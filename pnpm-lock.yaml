@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@puppeteer/browsers': 3.3.0
+  '@puppeteer/browsers': 3.3.1
   basic-ftp: 6.2.6
   deepmerge-ts: 8.0.2
   fast-uri: 3.1.9
@@ -1231,8 +1231,8 @@ packages:
   '@protobufjs/utf8@1.1.2':
     resolution: {integrity: sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==}
 
-  '@puppeteer/browsers@3.3.0':
-    resolution: {integrity: sha512-ZiOVHQ5KmsinwZJMwRc/a3xsGHbi9dRuAyf2gq4i9J5vRaI4r7SSIaJUniF1JVClG+qNoVdtBBWfL08N9Oib6g==}
+  '@puppeteer/browsers@3.3.1':
+    resolution: {integrity: sha512-uPUGYSnpCmCbCgY+eGXeneCDeLmNOjNxeyyXhxPyYRg/E6ZKQqsNDB+njfrtFqRuv3I/n/Gt1xNc+yeqatR3Xw==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -6371,7 +6371,7 @@ snapshots:
 
   '@protobufjs/utf8@1.1.2': {}
 
-  '@puppeteer/browsers@3.3.0(proxy-agent@8.0.3(supports-color@7.2.0))':
+  '@puppeteer/browsers@3.3.1(proxy-agent@8.0.3(supports-color@7.2.0))':
     dependencies:
       modern-tar: 0.8.7
       yargs: 18.2.0
@@ -9784,7 +9784,7 @@ snapshots:
 
   puppeteer-core@25.19.0(proxy-agent@8.0.3(supports-color@7.2.0)):
     dependencies:
-      '@puppeteer/browsers': 3.3.0(proxy-agent@8.0.3(supports-color@7.2.0))
+      '@puppeteer/browsers': 3.3.1(proxy-agent@8.0.3(supports-color@7.2.0))
       chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1724436)
       devtools-protocol: 0.0.1724436
       typed-query-selector: 2.12.4
