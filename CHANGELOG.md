@@ -1,3 +1,19 @@
+## [26.24.1](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.24.0...26.24.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo (@astrojs/sitemap v3.7.7, astro v7.4.14) ([36e308e](https://github.com/Waldheim-dev/waldheim-homepage/commit/36e308ed7e36fb7472a4896ca5c4dddeff2a656c))
+* **deps:** update dependency @google/genai to v3.7.0 ([ca40942](https://github.com/Waldheim-dev/waldheim-homepage/commit/ca40942283d8fe73da9d6c4a09620caf5a0da97f))
+* **deps:** update dependency @puppeteer/browsers to v3.3.1 ([cf6061b](https://github.com/Waldheim-dev/waldheim-homepage/commit/cf6061bb0eac04284ad4b6605b84764206d2abad))
+* **deps:** update dependency js-yaml to v4.3.3 ([9044157](https://github.com/Waldheim-dev/waldheim-homepage/commit/904415750fee21ee82242a14244c90e355ad2668))
+* **deps:** update dependency lighthouse to ^13.7.0 ([2ef35b9](https://github.com/Waldheim-dev/waldheim-homepage/commit/2ef35b9d01992efcf22284b60b1bd5df67cae71b))
+* **deps:** update dependency openai to v7.71.0 ([a52e503](https://github.com/Waldheim-dev/waldheim-homepage/commit/a52e503002b37e6024e809330791f004f33d95b6))
+* **deps:** update dependency prettier to v3.10.2 ([52c97d9](https://github.com/Waldheim-dev/waldheim-homepage/commit/52c97d9e934312d7e3e1c7627ff793e091e7ef79))
+* **deps:** update dependency vanilla-cookieconsent to v3.3.1 ([6be0b20](https://github.com/Waldheim-dev/waldheim-homepage/commit/6be0b20630905e0e41a9ee6b925c317f239778a1))
+* **deps:** update playwright monorepo (@playwright/test v1.65.2, playwright v1.65.2) ([8134629](https://github.com/Waldheim-dev/waldheim-homepage/commit/81346292057f52fc31d53068c7a6bdff6f67ba5d))
+* **deps:** update pnpm to v12.26.0 ([f801d2d](https://github.com/Waldheim-dev/waldheim-homepage/commit/f801d2dfa3d1c989cefc8866abc185759f6a37aa))
+
 # [26.24.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.23.2...26.24.0) (2026-11-30)
 
 
