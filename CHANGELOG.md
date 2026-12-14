@@ -1,3 +1,10 @@
+## [26.25.1](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.25.0...26.25.1) (2026-12-14)
+
+
+### Reverts
+
+* Revert "feat(seo): add dedicated Vardr Output-as-a-Service SEO product page (/vardr/) with AI liability disclaimer" ([37638a7](https://github.com/Waldheim-dev/waldheim-homepage/commit/37638a722b7783f21fe2330ffd502bf7ca89e183))
+
 # [26.25.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.24.1...26.25.0) (2026-12-14)
 
 
