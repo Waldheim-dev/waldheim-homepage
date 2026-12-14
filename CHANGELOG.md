@@ -1,3 +1,10 @@
+# [26.25.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.24.1...26.25.0) (2026-12-14)
+
+
+### Features
+
+* **seo:** add dedicated Vardr Output-as-a-Service SEO product page (/vardr/) with AI liability disclaimer ([aad3a7b](https://github.com/Waldheim-dev/waldheim-homepage/commit/aad3a7b5786970d082a2155ee09390edb7f4fb73))
+
 ## [26.24.1](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.24.0...26.24.1) (2026-12-07)
 
 
