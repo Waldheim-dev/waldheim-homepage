@@ -25,6 +25,23 @@ export interface ProductInfo {
 
 // Zentrale Produktinformationen mit Versionen
 export const PRODUCTS: Record<string, ProductInfo> = {
+  vardr: {
+    name: 'Vardr',
+    version: '1.0.0',
+    status: 'stable',
+    releaseDate: '2026-12-14',
+    colors: {
+      name: 'Vardr',
+      primary: 'emerald-400',
+      secondary: 'teal-500',
+      glowColor: 'emerald-400/50',
+      badgeBg: 'bg-emerald-500/10',
+      badgeBorder: 'border-emerald-500/30',
+      badgeText: 'text-emerald-400',
+      iconColor: 'emerald-400',
+      hoverShadow: 'hover:shadow-lg hover:shadow-emerald-400/20',
+    },
+  },
   ecodrive: {
     name: 'Ecodrive',
     version: '1.2.0',

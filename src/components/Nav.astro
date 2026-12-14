@@ -6,6 +6,7 @@ import NavDropdown from './NavDropdown.astro';
 
 // Get info for all items
 const semrel = getProductInfo('semrel')!;
+const vardr = getProductInfo('vardr')!;
 const waetherapp = getProductInfo('waetherapp')!;
 const obsidianGeminiAgent = getProductInfo('obsidian-gemini-agent')!;
 const ausgabeschein = getProductInfo('ausgabeschein-generator')!;
@@ -85,6 +86,56 @@ const itServiceColors = getServiceColors('it-service');
                   <a href="/suite/fuhrparkmanagement-fahrtenbuch/" class="rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-slate-400 hover:text-meg-accent hover:bg-meg-bg-dark transition-all truncate">→ Fuhrpark (Richtpreis ab {SUITE_ADDON_PRICING.fleet.perVehicleMonthly} €)</a>
                 </div>
               </div>
+      </NavDropdown>
+
+      <!-- Vardr Dropdown (exakt im Stil von Suite / Consulting / Open Source) -->
+      <NavDropdown id="desktop-vardr-menu" label="Vardr">
+        <a slot="featured" href="/vardr/" data-nav-featured class="group relative flex flex-col justify-between flex-shrink-0 w-56 rounded-2xl p-5 bg-gradient-to-b from-meg-accent/10 to-meg-bg-dark border border-meg-accent/20 hover:border-meg-accent/50 transition-all duration-300 overflow-hidden">
+          <div class="absolute -inset-1 bg-meg-accent/5 blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" aria-hidden="true"></div>
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="size-11 flex items-center justify-center rounded-xl bg-meg-accent/15 border border-meg-accent/30 text-meg-accent group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-shield-halved text-xl" aria-hidden="true"></i>
+              </div>
+              <span class="text-[9px] font-black uppercase tracking-widest text-meg-accent bg-meg-accent/10 border border-meg-accent/20 px-2 py-1 rounded-full">v{vardr.version} · Live</span>
+            </div>
+            <p class="text-xl font-black text-meg-text-primary-dark tracking-tight mb-1">Vardr</p>
+            <p class="text-[11px] font-bold text-meg-accent mb-3">AI Code Security.<br/>Output as a Service.</p>
+            <p class="text-[11px] text-slate-400 leading-relaxed">SAST, DAST, CycloneDX/SPDX SBOM, SARIF 2.1.0 &amp; Frontier-AI-Triage in Go — ab 1,00 €/100 Credits.</p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-1">
+            {['Go', 'SARIF', 'SBOM', 'OaaS'].map(tag => (
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-meg-surface-dark border border-meg-border-dark text-slate-400">{tag}</span>
+            ))}
+          </div>
+          <div class="mt-4 flex items-center gap-1 text-[11px] font-bold text-meg-accent group-hover:gap-2 transition-all">
+            Vardr entdecken <i class="fa-solid fa-arrow-right text-[9px]" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <div slot="links" data-nav-links class="flex-1 grid grid-cols-2 gap-1.5 content-start">
+          {[
+            { icon: 'fa-file-export',    color: 'text-emerald-400', bg: 'bg-emerald-500/10', href: '/vardr/#oaas',       label: 'Output as a Service',    desc: 'SARIF, SPDX, CycloneDX, PDF & Patch' },
+            { icon: 'fa-shield-virus',   color: 'text-sky-400',     bg: 'bg-sky-500/10',     href: '/vardr/#pipeline',   label: '6-Stufen Pipeline',      desc: 'SAST, DAST, Bugs, SBOM & OSV-CVE' },
+            { icon: 'fa-microchip',      color: 'text-violet-400',  bg: 'bg-violet-500/10',  href: '/vardr/#models',     label: '8 Frontier-Modelle',     desc: 'EU-Cloud · Effort & Prompt Caching' },
+            { icon: 'fa-network-wired',  color: 'text-amber-400',   bg: 'bg-amber-500/10',   href: '/vardr/#runners',    label: 'Private-Network Runner', desc: 'Zero Inbound Ports · VPC & On-Prem' },
+            { icon: 'fa-coins',          color: 'text-cyan-400',    bg: 'bg-cyan-500/10',    href: '/vardr/#pricing',    label: 'B2B Flat-Rate Preise',   desc: '100 AI Credits = 1,00 € netto' },
+            { icon: 'fa-scale-balanced', color: 'text-rose-400',    bg: 'bg-rose-500/10',    href: '/vardr/#compliance', label: 'DSGVO & EU AI Act',      desc: 'Art. 50 Human-in-the-Loop & CRA' },
+          ].map(item => (
+            <a href={item.href} class="group flex gap-x-3 rounded-xl p-3 hover:bg-meg-bg-dark transition-all border border-transparent hover:border-meg-border-dark">
+              <div class={`size-10 flex-none flex items-center justify-center rounded-lg ${item.bg} border border-current/10 ${item.color} group-hover:scale-110 transition-transform`}>
+                <i class={`fa-solid ${item.icon}`} aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <span class="block font-bold text-sm text-meg-text-primary-dark truncate">{item.label}</span>
+                <p class="text-[10px] text-slate-400 mt-0.5 leading-tight">{item.desc}</p>
+              </div>
+            </a>
+          ))}
+          <a href="https://vardr.waldheim.dev/" target="_blank" rel="noopener noreferrer" class="group col-span-2 flex items-center justify-center gap-2 rounded-xl p-2 mt-1 border border-meg-border-dark/50 hover:border-meg-accent/30 hover:bg-meg-bg-dark transition-all text-[11px] font-bold text-slate-400 hover:text-meg-accent">
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i> Vardr Live-Plattform öffnen (vardr.waldheim.dev)
+          </a>
+        </div>
       </NavDropdown>
 
       <!-- Consulting Dropdown -->
@@ -226,6 +277,23 @@ const itServiceColors = getServiceColors('it-service');
               <a href="/suite/relay/" class="block p-2 text-sm text-slate-400">Relay</a>
               <a href="/suite/conductor/" class="block p-2 text-sm text-slate-400">Conductor</a>
               <a href="/suite/preise/" class="block p-2 text-sm font-bold text-meg-text-primary-dark">Preise</a>
+            </div>
+          </div>
+
+          <!-- Category: Vardr -->
+          <div class="accordion-item">
+            <button type="button" aria-expanded="false" aria-controls="mobile-vardr-links" class="mobile-accordion-trigger flex w-full items-center justify-between p-3 rounded-2xl bg-meg-bg-dark/50 border border-meg-border-dark/50 font-bold text-meg-text-primary-dark">
+              <span>Vardr (AI Security &amp; OaaS)</span>
+              <i class="fa-solid fa-chevron-down transition-transform"></i>
+            </button>
+            <div id="mobile-vardr-links" class="accordion-content hidden mt-2 space-y-1 pl-4 border-l-2 border-meg-accent/30">
+              <a href="/vardr/" class="block p-2 text-sm font-bold text-meg-accent">Übersicht</a>
+              <a href="/vardr/#oaas" class="block p-2 text-sm text-slate-400">Output as a Service (7 Formate)</a>
+              <a href="/vardr/#pipeline" class="block p-2 text-sm text-slate-400">6-Stufen Security-Pipeline</a>
+              <a href="/vardr/#models" class="block p-2 text-sm text-slate-400">8 Frontier-AI-Modelle</a>
+              <a href="/vardr/#runners" class="block p-2 text-sm text-slate-400">Private-Network Runners</a>
+              <a href="/vardr/#pricing" class="block p-2 text-sm text-slate-400">Preise (1,00 €/100 Credits)</a>
+              <a href="https://vardr.waldheim.dev/" target="_blank" rel="noopener noreferrer" class="block p-2 text-sm font-bold text-meg-text-primary-dark">Live öffnen ↗</a>
             </div>
           </div>
 
