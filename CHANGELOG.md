@@ -1,3 +1,11 @@
+# [26.26.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.25.2...26.26.0) (2026-12-14)
+
+
+### Features
+
+* **seo,nav,home:** elevate Vardr page to semrel/suite level, add consistent NavDropdown & homepage anchor card ([095b911](https://github.com/Waldheim-dev/waldheim-homepage/commit/095b911ba5f4cb1d4fcce5ef3666c42f14696a77))
+* **seo:** add dedicated Vardr Output-as-a-Service SEO product page (/vardr/) ([beec197](https://github.com/Waldheim-dev/waldheim-homepage/commit/beec197629ba4b2f02e5be72c8b7f1b30fad2f7a))
+
 ## [26.25.2](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.25.1...26.25.2) (2026-12-14)
 
 
