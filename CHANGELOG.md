@@ -1,3 +1,22 @@
+## [26.25.2](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.25.1...26.25.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo (@astrojs/mdx v8.2.0, @astrojs/sitemap v3.7.8, astro v7.5.1) ([e5faf4d](https://github.com/Waldheim-dev/waldheim-homepage/commit/e5faf4d76455bfb2a0497126c34fc6b31ebe8b8f))
+* **deps:** update dependency @google/genai to v3.9.0 ([302c997](https://github.com/Waldheim-dev/waldheim-homepage/commit/302c99779f7d384b06bd88b4abed8d634fd0d446))
+* **deps:** update dependency @lhci/cli to ^0.17.0 ([ce87b5b](https://github.com/Waldheim-dev/waldheim-homepage/commit/ce87b5b283acf2c9d8fc2446dac8a86023bfdd65))
+* **deps:** update dependency @puppeteer/browsers to v3.3.2 ([464b00b](https://github.com/Waldheim-dev/waldheim-homepage/commit/464b00ba58103dcf2f9213f659cd9a698035dbbf))
+* **deps:** update dependency eslint to v10.17.0 ([9de3a37](https://github.com/Waldheim-dev/waldheim-homepage/commit/9de3a379d20068cd7e20de8774015fd53aed5d46))
+* **deps:** update dependency eslint-config-prettier to v10.2.0 ([dd32d84](https://github.com/Waldheim-dev/waldheim-homepage/commit/dd32d84996242a62d42b3d3bb7169e795d736379))
+* **deps:** update dependency lighthouse to ^13.8.0 ([e94d1f8](https://github.com/Waldheim-dev/waldheim-homepage/commit/e94d1f895201aa33099dec9e33aca95ba9ec787b))
+* **deps:** update dependency openai to v7.74.0 ([5466aec](https://github.com/Waldheim-dev/waldheim-homepage/commit/5466aecbd6b6c3b25188975643ffea0d795105a4))
+* **deps:** update dependency prettier to v3.10.3 ([6ad3cae](https://github.com/Waldheim-dev/waldheim-homepage/commit/6ad3caea34d60b2ad0b1189853903db5c1ec98c0))
+* **deps:** update dependency semantic-release to v26.0.2 ([bd7c783](https://github.com/Waldheim-dev/waldheim-homepage/commit/bd7c783a079e69cbc00a3d294324a033af4e80ea))
+* **deps:** update playwright monorepo (@playwright/test v1.66.0, playwright v1.66.0) ([51f8bb3](https://github.com/Waldheim-dev/waldheim-homepage/commit/51f8bb375b9b32e431aed07628ba725b6b3a4d57))
+* **deps:** update pnpm to v12.29.0 ([6252ed3](https://github.com/Waldheim-dev/waldheim-homepage/commit/6252ed3a5e997ccda67a26205580b133a8383544))
+* **deps:** update typescript-eslint monorepo (@typescript-eslint/eslint-plugin v8.76.0, @typescript-eslint/parser v8.76.0) ([a1d3f05](https://github.com/Waldheim-dev/waldheim-homepage/commit/a1d3f0546e43fe8505626684c52288d596759d45))
+
 ## [26.25.1](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.25.0...26.25.1) (2026-12-14)
 
 
