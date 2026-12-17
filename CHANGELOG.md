@@ -1,3 +1,10 @@
+# [26.27.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.26.0...26.27.0) (2026-12-17)
+
+
+### Features
+
+* **homepage:** improve contact flow and acquisition tracking ([991b26f](https://github.com/Waldheim-dev/waldheim-homepage/commit/991b26fef3714ab4a01630ecf514e04c2421a07a))
+
 # [26.26.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.25.2...26.26.0) (2026-12-14)
 
 
