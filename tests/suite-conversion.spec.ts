@@ -46,6 +46,7 @@ test.describe('Suite conversion pages', () => {
     await page.addInitScript(() => {
       localStorage.removeItem('waldheim-cookie-consent-v1');
     });
+
     await page.goto('/');
 
     await expect(page.locator('#waldheim-cookie-banner')).toBeVisible();
@@ -54,6 +55,42 @@ test.describe('Suite conversion pages', () => {
     await page.getByRole('button', { name: 'Alle akzeptieren' }).click();
     await expect(page.locator('#waldheim-ga4-script')).toHaveCount(1);
     await expect(page.locator('#waldheim-cookie-banner')).toBeHidden();
+  });
+
+  test('tracks labelled CTAs only after analytics consent', async ({ page }) => {
+    await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
+    await page.goto('/');
+    const cta = page.locator('[data-track-event="cta_homepage_vardr_live"]');
+    await cta.evaluate((element) => element.addEventListener('click', (event) => event.preventDefault()));
+    const events = () => page.evaluate(() =>
+      ((window as Window & { dataLayer?: IArguments[] }).dataLayer ?? [])
+        .map((entry) => Array.from(entry))
+        .filter((entry) => entry[0] === 'event' && entry[1] === 'cta_click'),
+    );
+    await page.getByRole('button', { name: 'Nur notwendige' }).click();
+    await cta.click();
+    expect(await events()).toEqual([]);
+    await page.locator('footer').getByRole('button', { name: 'Cookies' }).click();
+    await page.getByRole('button', { name: 'Alle akzeptieren' }).click();
+    await cta.click();
+    expect(await events()).toEqual([['event', 'cta_click', { cta_id: 'cta_homepage_vardr_live' }]]);
+    await page.locator('footer').getByRole('button', { name: 'Cookies' }).click();
+    await page.getByRole('button', { name: 'Nur notwendige' }).click();
+    await cta.click();
+    expect(await events()).toEqual([['event', 'cta_click', { cta_id: 'cta_homepage_vardr_live' }]]);
+  });
+
+  test('matches the local smart-home retrofit intent and offers a project inquiry', async ({ page }) => {
+    await page.goto('/services/smarthome/');
+    await expect(page).toHaveTitle(/Smart Home nachrüsten.*Augsburg/i);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /Smart Home.*nachrüsten.*Augsburg/i,
+    );
+    await expect(page.getByRole('link', { name: 'Smart-Home-Projekt anfragen' })).toHaveAttribute(
+      'href',
+      '/kontakt/',
+    );
   });
 
   test('keeps analytics disabled when only necessary storage is accepted', async ({

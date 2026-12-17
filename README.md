@@ -307,6 +307,20 @@ Custom Design System mit waldheim.dev Farben:
 
 ---
 
+## Analytics und Kontaktanfragen
+
+Google Analytics wird ausschließlich nach Statistik-Einwilligung geladen.
+`cta_click` enthält die statische `cta_id`, `contact_step_view` die
+`step_number` (2–4). `generate_lead` wird nur nach erfolgreicher
+Kontaktformularübermittlung auf der Dankeseite einmalig ausgelöst; direkte
+Aufrufe und fehlgeschlagene Übermittlungen zählen nicht. Formularinhalte und
+Ticketnummern gehören nicht in Ereignisparameter. Die Messung erfasst weder
+Nutzer ohne Einwilligung noch zuverlässig durch Browser oder DNS blockierte
+Aufrufe; CTA-Klicks sind keine bestätigten Registrierungen oder Käufe.
+Nach Deployment müssen die Ereignisse mit Einwilligung in GA4 DebugView bzw.
+Echtzeit geprüft werden; der End-to-End-Abschluss in externen Produkten benötigt
+deren eigene, abgestimmte Messung.
+
 ## 📚 Dokumentation
 
 ### Entwickler-Guides:

@@ -90,6 +90,9 @@ const { faqs } = Astro.props;
             href="https://vardr.waldheim.dev/register"
             target="_blank"
             rel="noopener noreferrer"
+            data-track-event="cta_vardr_signup"
+            data-track-category="vardr"
+            data-track-label="Pricing B2B-Konto"
             class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-meg-accent text-white font-bold hover:shadow-lg hover:shadow-meg-accent/20 transition-all"
           >
             B2B-Konto starten
@@ -98,9 +101,21 @@ const { faqs } = Astro.props;
             href="https://vardr.waldheim.dev/login"
             target="_blank"
             rel="noopener noreferrer"
+            data-track-event="cta_vardr_cost_estimator"
+            data-track-category="vardr"
+            data-track-label="Pricing Kostenrechner"
             class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-meg-bg-dark border border-meg-border-dark text-sm font-bold hover:border-meg-accent/50 transition-all"
           >
             Live-Demo &amp; Cost Estimator
+          </a>
+          <a
+            href="/kontakt/"
+            data-track-event="cta_vardr_enterprise_contact"
+            data-track-category="vardr"
+            data-track-label="Pricing Enterprise-Setup"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-meg-accent/30 text-sm font-bold text-meg-text-primary-dark hover:border-meg-accent/60 transition-all"
+          >
+            Enterprise-Setup besprechen
           </a>
         </div>
       </div>

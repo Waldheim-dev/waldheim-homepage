@@ -48,6 +48,7 @@
         <strong class="block text-meg-text-primary-dark">Statistik &amp; Analyse (Google Analytics 4)</strong>
         <span class="block text-[11px] text-meg-text-secondary mt-0.5">
           Anbieter: Google Ireland Ltd. / Google LLC (USA, DPF-zertifiziert). Cookies: <code>_ga</code>, <code>_ga_*</code> (Speicherdauer: bis zu 14 Monate). Rechtsgrundlage: § 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO.
+          Gemessen werden unter anderem Klicks auf gekennzeichnete Angebote, Formularschritte und erfolgreich übermittelte Anfragen. Formularinhalte werden dabei nicht als Ereignisparameter übermittelt.
         </span>
       </span>
       <input
@@ -101,6 +102,7 @@
   (() => {
     const STORAGE_KEY = 'waldheim-cookie-consent-v1';
     const GA_ID = 'G-F6PFMBR146';
+    const LEAD_KEY = 'waldheim-pending-analytics-lead';
 
     const readStoredConsent = () => {
       try {
@@ -130,6 +132,31 @@
       functionality_storage: 'granted',
       personalization_storage: 'denied',
       security_storage: 'granted',
+    });
+
+    document.addEventListener('click', (event) => {
+      if (window[`ga-disable-${GA_ID}`] || !(event.target instanceof Element)) return;
+      const cta = event.target.closest('[data-track-event]');
+      const ctaId = cta?.getAttribute('data-track-event');
+      if (ctaId && /^[a-z][a-z0-9_]{0,39}$/.test(ctaId)) {
+        window.gtag('event', 'cta_click', { cta_id: ctaId });
+      }
+    });
+
+    document.addEventListener('waldheim:contact-step', (event) => {
+      const step = event.detail?.step;
+      if (!window[`ga-disable-${GA_ID}`] && Number.isInteger(step) && step >= 2 && step <= 4) {
+        window.gtag('event', 'contact_step_view', { step_number: step });
+      }
+    });
+
+    document.addEventListener('waldheim:contact-success', () => {
+      if (window[`ga-disable-${GA_ID}`]) return;
+      try {
+        sessionStorage.setItem(LEAD_KEY, String(Date.now()));
+      } catch (error) {
+        console.warn('Anfrageerfolg kann für Analytics nicht zwischengespeichert werden.', error);
+      }
     });
 
     const clearAnalyticsCookies = () => {
@@ -301,6 +328,19 @@
       } else {
         applyConsent(null);
         openBanner(false);
+      }
+
+      if (location.pathname === '/danke/') {
+        try {
+          const pending = sessionStorage.getItem(LEAD_KEY);
+          sessionStorage.removeItem(LEAD_KEY);
+          const age = Date.now() - Number(pending);
+          if (pending && age >= 0 && age < 60000 && !window[`ga-disable-${GA_ID}`]) {
+            window.gtag('event', 'generate_lead');
+          }
+        } catch (error) {
+          console.warn('Anfrageerfolg kann für Analytics nicht gelesen werden.', error);
+        }
       }
     };
 

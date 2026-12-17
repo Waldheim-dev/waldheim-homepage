@@ -12,8 +12,8 @@ import AnswerFirstBox from '../../../components/AnswerFirstBox.astro';
 import SolutionDirectorySection from '../../../components/SolutionDirectorySection.astro';
 import { getServiceSolutionsByCategory } from '../../../consts/seoCatalog';
 
-const titel = 'KNX Smart Home & Lokale KI Augsburg – ab 70 €/h | Waldheim.dev';
-const description = 'Smart Home mit KNX, Home Assistant & lokaler KI (ohne Cloud) in Augsburg & München: Einrichtung ab 630 € Festpreis (70 €/h) in 2 Tagen bis 2 Wochen.';
+const titel = 'Smart Home nachrüsten in Augsburg | KNX & Home Assistant';
+const description = 'Smart Home im Bestand nachrüsten oder KNX im Neubau planen: Beratung und Einrichtung in Augsburg & München mit Home Assistant – ab 630 € Festpreis.';
 const keywords = 'KNX Smart Home Augsburg, Smart Home lokale KI, Home Assistant Local AI, Smart Home Kostenoptimierung, Energieeffizienz Smart Home, Intelligente Routinen KI, Gebäudeautomation Bayern, AI Kameras Frigate';
 const ogImage = 'https://waldheim.dev/services/smarthome-og.jpg';
 const categorySolutions = getServiceSolutionsByCategory('smarthome');
@@ -106,11 +106,17 @@ const faqSchema = SchemaUtils.getFAQSchema([
     <ServiceHero 
       title="Smart Home, KNX & Local AI"
       subtitle="Intelligente Gebäudeautomation & KI-Effizienz –"
-      description="Von KNX-Bustechnik über Home Assistant bis zur Optimierung mittels lokaler KI: Ich mache Ihr Gebäude messbar effizienter – mit Fokus auf Energiekosten-Optimierung, adaptive Alltags-Routinen, Heizung, Beschattung und AI-Sicherheit. 100% lokal, ohne Cloud-Zwang."
+      description="Smart Home im Bestand nachrüsten oder KNX im Neubau planen: Ich unterstütze Sie in Augsburg und München bei Home Assistant, Heizung, Beschattung und Energiemanagement – auf Wunsch lokal, ohne Cloud-Zwang."
       gradient="orange"
       icon="fa-house"
       badge="KNX · Lokale KI · Kosten- & Effizienzoptimierung · Routinen"
     />
+
+    <div class="mx-auto max-w-7xl px-6 pt-8 text-center">
+      <a href="/kontakt/" data-track-event="cta_smarthome_project_inquiry" class="inline-flex rounded-xl border border-meg-accent px-6 py-3 font-bold text-meg-accent hover:bg-meg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meg-accent">
+        Smart-Home-Projekt anfragen
+      </a>
+    </div>
 
     <AnswerFirstBox
       question="Was kosten KNX-Programmierung, Home Assistant und lokales KI-Energiemanagement in Augsburg?"
