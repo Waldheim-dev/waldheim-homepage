@@ -232,8 +232,8 @@ importers:
         specifier: 2.4.4
         version: 2.4.4(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(yaml@2.9.1)
       astro-compressor:
-        specifier: 2.0.1
-        version: 2.0.1
+        specifier: 2.0.2
+        version: 2.0.2
       astro-seo-schema:
         specifier: 7.0.2
         version: 7.0.2(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(schema-dts@1.1.5)
@@ -1946,9 +1946,9 @@ packages:
   astro-compress@2.4.4:
     resolution: {integrity: sha512-o9wLcIRlFs0croNntu4tiZv1NnqGmVeRq5QkACzJ4g2w45/BCbLVQqGE18g3rX4fZOQqpvlUX86ewQ/EV2FvQQ==}
 
-  astro-compressor@2.0.1:
-    resolution: {integrity: sha512-4dgQUlhBkwuRMfGRjFh52s5YO9fKkcgmdzCXsbFPFt/f2Uu1XWsrLmHsdt7/en2F8Wqd65CHVeOHmbpBXFFg4g==}
-    engines: {node: '>=24'}
+  astro-compressor@2.0.2:
+    resolution: {integrity: sha512-/i2kxqBScVIIlwoyNRujMLE2fJ+N/MKR8Bkqa3Ev9w3+lh3Ca/cFZ1RniURwSLsQiXZHNpHk7sudoIfuMPSW9g==}
+    engines: {node: ^24.14.0 || >=25.4.0}
 
   astro-eslint-parser@3.2.0:
     resolution: {integrity: sha512-WavQUarfgwSbpCq4xsdcIBdX5KArfI2d6DD8EIloJIMthnB1508iNpx4C77EhUyMd03LpEt8HAPzwF/cG0V39g==}
@@ -7058,7 +7058,7 @@ snapshots:
       - uploadthing
       - yaml
 
-  astro-compressor@2.0.1: {}
+  astro-compressor@2.0.2: {}
 
   astro-eslint-parser@3.2.0(supports-color@7.2.0):
     dependencies:
