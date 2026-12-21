@@ -1,3 +1,22 @@
+## [26.27.1](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.27.0...26.27.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @google/genai to v3.12.0 ([a3901bf](https://github.com/Waldheim-dev/waldheim-homepage/commit/a3901bf595a76aab668baecc8b4b5cd60da86df4))
+* **deps:** update dependency @lhci/cli to ^0.18.0 ([69a3419](https://github.com/Waldheim-dev/waldheim-homepage/commit/69a341973daa875aaef36979b316af4107297ef9))
+* **deps:** update dependency @puppeteer/browsers to v3.3.3 ([318987c](https://github.com/Waldheim-dev/waldheim-homepage/commit/318987c10d154d38054adb366d672711d1c702d5))
+* **deps:** update dependency astro to v7.5.2 ([6a22bb0](https://github.com/Waldheim-dev/waldheim-homepage/commit/6a22bb05a099cd781c164448f2392f2bbb57ad42))
+* **deps:** update dependency astro-compressor to v2.0.2 ([d050183](https://github.com/Waldheim-dev/waldheim-homepage/commit/d05018354ffe75fee560a859aa07215bf3d71c96))
+* **deps:** update dependency conventional-changelog-conventionalcommits to v10.4.3 ([28d1470](https://github.com/Waldheim-dev/waldheim-homepage/commit/28d1470f7585dc13487d70ba6636d5116a2be4c0))
+* **deps:** update dependency deepmerge-ts to v8.0.3 ([649aa6f](https://github.com/Waldheim-dev/waldheim-homepage/commit/649aa6f54a1a704449cc1b74638f84954e749965))
+* **deps:** update dependency lighthouse to ^13.9.1 ([3339272](https://github.com/Waldheim-dev/waldheim-homepage/commit/33392722522ea736e4f3d31e83b720ed9069915b))
+* **deps:** update dependency openai to v7.80.0 ([be7cb69](https://github.com/Waldheim-dev/waldheim-homepage/commit/be7cb6939fb87d93a0a72662309c05dcdeb1c8cd))
+* **deps:** update dependency semantic-release to v26.0.3 ([f2818de](https://github.com/Waldheim-dev/waldheim-homepage/commit/f2818ded9a64789aa9430deba59246a994aea4d0))
+* **deps:** update dependency three to ^0.188.0 ([37d3168](https://github.com/Waldheim-dev/waldheim-homepage/commit/37d31685be43f4b4cde7d6c39f990b646763b272))
+* **deps:** update playwright monorepo (@playwright/test v1.66.1, playwright v1.66.1) ([813dd83](https://github.com/Waldheim-dev/waldheim-homepage/commit/813dd8347a4ddbad10a0f55628654f40cc55f303))
+* **deps:** update pnpm to v12.30.1 ([05455cb](https://github.com/Waldheim-dev/waldheim-homepage/commit/05455cbd878b7b14c9386d5b6ca38ba6cb76e783))
+
 # [26.27.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.26.0...26.27.0) (2026-12-17)
 
 
