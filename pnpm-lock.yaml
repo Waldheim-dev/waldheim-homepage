@@ -184,7 +184,7 @@ settings:
 overrides:
   '@puppeteer/browsers': 3.3.3
   basic-ftp: 6.2.6
-  deepmerge-ts: 8.0.2
+  deepmerge-ts: 8.0.3
   fast-uri: 3.1.9
   js-yaml: 4.3.3
   postcss-selector-parser: 7.2.1
@@ -2407,8 +2407,8 @@ packages:
   deep-is@0.1.4:
     resolution: {integrity: sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==}
 
-  deepmerge-ts@8.0.2:
-    resolution: {integrity: sha512-uqbvqLUMrc6p0MO+WBRtTxY55hmyh94WRwI5a++PZe54X+bfVh59FSN7uWCBCW1CCVjzjnrwzfI8zidE2obMMw==}
+  deepmerge-ts@8.0.3:
+    resolution: {integrity: sha512-akKjGyLp+T+3Qri8/wwvjtQl6AeQFd2Md9+N0l3Qn0Mf1YjM4GtruoE8ZuF8/KEH1dQJN905XhEFTDd9yAuF/Q==}
     engines: {node: '>=16.9.0'}
 
   defaults@1.0.4:
@@ -6183,7 +6183,7 @@ snapshots:
   '@playform/pipe@0.1.7':
     dependencies:
       '@types/node': 26.6.11
-      deepmerge-ts: 8.0.2
+      deepmerge-ts: 8.0.3
       fast-glob: 3.3.3
 
   '@playwright/test@1.66.0':
@@ -7022,7 +7022,7 @@ snapshots:
       astro: 7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
       commander: 15.1.0
       csso: 5.0.5
-      deepmerge-ts: 8.0.2
+      deepmerge-ts: 8.0.3
       fast-glob: 3.3.3
       html-minifier-terser: 7.2.0
       kleur: 4.1.5
@@ -7631,7 +7631,7 @@ snapshots:
 
   deep-is@0.1.4: {}
 
-  deepmerge-ts@8.0.2: {}
+  deepmerge-ts@8.0.3: {}
 
   defaults@1.0.4:
     dependencies:
