@@ -1,3 +1,16 @@
+## [26.27.2](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.27.1...26.27.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo (@astrojs/mdx v8.2.1, astro v7.5.3) ([ef375aa](https://github.com/Waldheim-dev/waldheim-homepage/commit/ef375aa543e991c128590666c0e316a42fa8499d))
+* **deps:** update dependency @types/three to ^0.188.0 ([745fea9](https://github.com/Waldheim-dev/waldheim-homepage/commit/745fea99997f4e7809b48617a623b78b8b87b54a))
+* **deps:** update dependency astro-seo-schema to v7.0.5 ([edefa5d](https://github.com/Waldheim-dev/waldheim-homepage/commit/edefa5df75467598ac497efb9614e089a7560d13))
+* **deps:** update dependency basic-ftp to v6.2.8 ([1b69bdb](https://github.com/Waldheim-dev/waldheim-homepage/commit/1b69bdb88cfbb2bbd31e4b16af5bcc5137d908f7))
+* **deps:** update dependency openai to v7.82.1 ([3c32a08](https://github.com/Waldheim-dev/waldheim-homepage/commit/3c32a080f7e9918862adf03034907dabaa1b9acc))
+* **deps:** update pnpm to v12.31.0 ([83ee883](https://github.com/Waldheim-dev/waldheim-homepage/commit/83ee883e74dafedabf25f88132569b9894155201))
+* **deps:** update typescript-eslint monorepo (@typescript-eslint/eslint-plugin v8.77.0, @typescript-eslint/parser v8.77.0) ([2e9733f](https://github.com/Waldheim-dev/waldheim-homepage/commit/2e9733fdd3e4dfb287e67b29b974024e87182e64))
+
 ## [26.27.1](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.27.0...26.27.1) (2026-12-21)
 
 
