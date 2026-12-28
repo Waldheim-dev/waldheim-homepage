@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/mdx": "8.2.0",
+    "@astrojs/mdx": "8.2.1",
     "@astrojs/partytown": "^2.1.9",
     "@astrojs/sitemap": "3.7.8",
     "@fortawesome/fontawesome-free": "7.3.1",
@@ -30,7 +30,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@types/three": "^0.187.0",
     "@waldheimdev/astro-ai-llms-txt": "^1.5.0",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "astro-compress": "2.4.4",
     "astro-compressor": "2.0.2",
     "astro-seo-schema": "7.0.2",
