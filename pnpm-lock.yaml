@@ -241,8 +241,8 @@ importers:
         specifier: ^3.15.1
         version: 3.15.1
       openai:
-        specifier: 7.80.0
-        version: 7.80.0(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+        specifier: 7.82.1
+        version: 7.82.1(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -3880,8 +3880,8 @@ packages:
       zod:
         optional: true
 
-  openai@7.80.0:
-    resolution: {integrity: sha512-rC8hHxlGzmoMkXXA9W+2yGTvUev4tc4BxdFJA5y7Lv0PSP3r/4Smdok/acY2qD9W4kGMjteNaQzBIDHxLBkuUg==}
+  openai@7.82.1:
+    resolution: {integrity: sha512-wp8iUrN4FgrT591fiB1LRBJ8DA30R3cO2CfCpBoARePYtbtVz4u3jTTqY7q5FRdC2w/ZK8fpRPDBn2ZhjfOEtA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
@@ -9160,7 +9160,7 @@ snapshots:
       ws: 8.23.4
       zod: 4.6.7
 
-  openai@7.80.0(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.4)(zod@4.6.7):
+  openai@7.82.1(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.4)(zod@4.6.7):
     optionalDependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
       undici: 8.14.1
