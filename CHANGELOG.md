@@ -1,3 +1,15 @@
+# [26.28.0](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.27.2...26.28.0) (2027-01-02)
+
+
+### Bug Fixes
+
+* **security:** remove vulnerable build-time HTML minifier ([23b1a62](https://github.com/Waldheim-dev/waldheim-homepage/commit/23b1a62c055bacda165dd42c31af4d10d5682797))
+
+
+### Features
+
+* **homepage:** route inquiries through contact form ([3e428f6](https://github.com/Waldheim-dev/waldheim-homepage/commit/3e428f6969c1b9a068643660f5b75bc4dc255703))
+
 ## [26.27.2](https://github.com/Waldheim-dev/waldheim-homepage/compare/26.27.1...26.27.2) (2026-12-28)
 
 
