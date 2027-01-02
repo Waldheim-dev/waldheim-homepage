@@ -170,8 +170,35 @@ test.describe('Suite conversion pages', () => {
     await expect(page.getByText('98%', { exact: true })).toHaveCount(0);
     await expect(page.getByText('< 4h', { exact: true })).toHaveCount(0);
     await expect(page.getByText('100%', { exact: true })).toHaveCount(0);
-    await expect(page.getByText('30 Minuten', { exact: true })).toBeVisible();
+    await expect(page.locator('#strategy-session-card')).toHaveCount(0);
+    await expect(page.locator('#contact-form')).toBeVisible();
     await expect(page.getByText('24h-SLA', { exact: false })).toHaveCount(0);
+  });
+
+  test('routes consultation requests through the contact form instead of Calendly', async ({
+    page,
+  }) => {
+    for (const path of [
+      '/',
+      '/kontakt/',
+      '/services/',
+      '/services/it-service/',
+      '/services/design/',
+      '/services/devsecops/',
+      '/services/entwicklung/',
+      '/services/smarthome/',
+      '/ueber-mich/',
+    ]) {
+      await page.goto(path);
+      await expect(page.locator('a[href*="calendly.com"]'), path).toHaveCount(0);
+    }
+
+    await page.goto('/');
+    await expect(
+      page.locator('#so-arbeiten-wir').getByRole('link', {
+        name: /Vorhaben besprechen/,
+      }),
+    ).toHaveAttribute('href', '/kontakt/');
   });
 
   test('does not claim unverified ratings or support savings', async ({ page }) => {
@@ -371,32 +398,19 @@ test.describe('Suite conversion pages', () => {
     expect(backgroundColor).toMatch(/(?:\/|,)\s*0?\.9\)$/);
   });
 
-  test('puts the project inquiry before the smaller strategy booking', async ({
+  test('keeps the project inquiry as the only booking path on mobile and desktop', async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/kontakt/');
-
-    const formCard = page.locator('#contact-form-card');
-    const strategyCard = page.locator('#strategy-session-card');
-    const [formBox, strategyBox] = await Promise.all([
-      formCard.boundingBox(),
-      strategyCard.boundingBox(),
-    ]);
-
-    expect(formBox).not.toBeNull();
-    expect(strategyBox).not.toBeNull();
-    expect(formBox!.y).toBeLessThan(strategyBox!.y);
-
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/kontakt/');
-    const [desktopFormBox, desktopStrategyBox] = await Promise.all([
-      page.locator('#contact-form-card').boundingBox(),
-      page.locator('#strategy-session-card').boundingBox(),
-    ]);
-    expect(desktopFormBox).not.toBeNull();
-    expect(desktopStrategyBox).not.toBeNull();
-    expect(desktopFormBox!.width).toBeGreaterThan(desktopStrategyBox!.width);
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 1280, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/kontakt/');
+      await expect(page.locator('#contact-form-card')).toBeVisible();
+      await expect(page.locator('#contact-form')).toBeVisible();
+      await expect(page.locator('#strategy-session-card')).toHaveCount(0);
+    }
   });
 
   test('uses the brand accent for highlighted solution package actions', async ({ page }) => {
